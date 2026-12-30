@@ -70,7 +70,7 @@ nav.tabs a[aria-current=page]{background:var(--pill);color:var(--pt)}
 .card{background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:16px;margin-bottom:16px}
 .card h2{font:800 18px var(--hd);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
 .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:12px;background:var(--s2);border-radius:16px;margin-bottom:10px}
-.lab b{display:block;font-size:15px;line-height:1.2}
+.lab{font-size:15px;line-height:1.2}.sub{grid-column:1/-1;grid-row:2;line-height:1.35}.sub i,summary i{font-style:normal}
 .stp{display:flex;align-items:center;gap:6px}
 .rb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--s1);border:1px solid var(--ln)}
 .rb.p{background:var(--pr);color:var(--on);border-color:transparent}
@@ -105,9 +105,9 @@ textarea{width:100%;min-height:150px;margin-top:12px;padding:12px;border-radius:
 .fab{width:56px;height:56px;border-radius:50%;background:var(--pr);color:var(--on);display:grid;place-items:center}
 .rez{display:flex;align-items:center;gap:4px;background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:10px 6px 10px 10px;margin-bottom:12px}
 .rez .main{flex:1;min-width:0;display:flex;gap:14px;align-items:center;text-align:left}
-.rez img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
+.rez .main>.hk{width:76px;height:76px;border-radius:14px;flex:none;align-items:center;justify-content:center;gap:0;background:var(--pill);color:var(--pt)}.rez .hk b{font-size:19px}.rez .hk small{font-size:11px}
 .rez .main>span{display:flex;flex-direction:column;gap:3px;min-width:0}
-.rez b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rez b{font-size:18px;line-height:1.2;overflow-wrap:anywhere}
 .sich{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sich p{grid-column:1/-1;margin:0;color:var(--mu)}
 .sich h2{grid-column:1/-1;margin:0;justify-content:flex-start;gap:8px}
@@ -154,7 +154,7 @@ dialog input[hidden]{display:none}
 #mn button.gef{color:var(--pt)}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:600;z-index:9;pointer-events:none;max-width:calc(100% - 40px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:var(--pr);color:var(--on);font:700 15px var(--hd);z-index:9;max-width:calc(100% - 40px)}
+#upd{white-space:nowrap;position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:#1B7A3D;color:#fff;font:700 15px var(--hd);z-index:9;max-width:calc(100% - 40px)}
 #upd[hidden]{display:none}
 .ph{display:grid;place-items:center;background:var(--pill);color:var(--pt)}
 .kcat,.kzl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--s1);border:1px solid var(--ln)}
@@ -235,6 +235,37 @@ dialog input[hidden]{display:none}
 .nwf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
 .nwf .fld{margin:0}
 .nwf input{padding:0 4px;text-align:center}
+[hidden]{display:none!important}
+.acc svg.i,summary svg.i{flex:none}
+.acc[aria-expanded=true] svg:last-child,details[open]>summary svg{transform:rotate(180deg)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary b{display:block;font-size:18px}
+details[open]>summary{margin-bottom:12px}
+.recsel{position:relative;padding-right:36px}.recsel svg.i{position:absolute;right:10px;top:50%;margin-top:-10px;width:20px;height:20px;pointer-events:none;color:var(--mu)}
+.zahl{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--pr);color:var(--on);font:800 12px/20px var(--hd);text-align:center}
+.wn{margin:0 0 14px;border-color:var(--pt);color:var(--tx)}.wn svg.i{flex:none;color:var(--pt)}.wn .link{display:block;min-height:44px;padding:0;text-align:left}
+#such,#eNeu{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--ln2);background:var(--s1)}
+.chips{display:flex;gap:8px;margin:10px 0 16px}
+.chips button{flex:1;min-height:44px;padding:0 6px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);font-size:14px;font-weight:600;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--pill);border-color:var(--pt)}
+.treffer{margin:0 0 10px;color:var(--mu);font-size:14px}
+.lnk b small{display:block;font:400 13px var(--bd)}.lnk{padding:8px 14px}
+.schr label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.schr label span{flex:1}
+input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:var(--pr)}
+.schr li:has(:checked) span,.ek:has(:checked) span{opacity:.5;text-decoration:line-through}
+.wach{margin:0}.wach[aria-pressed=true]{background:var(--pill);border-color:var(--pt)}
+.ek{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--ln);cursor:pointer}.ek:last-child{border:0}
+#eForm{display:flex;gap:10px;align-items:center;margin:6px 0 16px}#eForm .icbtn{flex:none}
+#app:has(>.kat){padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:359px){.acc .cnt,.acc svg:first-child{display:none}.row{grid-template-columns:minmax(0,1fr)}.sub{grid-row:auto}.stp{justify-content:space-between}}
+@media (min-width:900px){
+#app{max-width:1040px}
+.duo,.liste{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+.kgrid{grid-template-columns:repeat(4,1fr)}
+#app:has(>.kat){display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#app:has(>.kat)>:not(.kat){grid-column:1/-1}.kat{height:240px}
+#app:has(>.tl),#app:has(>.fld),#app:has(#kN),#app:has(#eForm),#app:has(.sich){max-width:640px}
+}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -242,7 +273,7 @@ dialog input[hidden]{display:none}
 <main id="app"></main>
 <nav class="tabs" aria-label="Hauptmenü"></nav>
 <dialog id="dlg"><form method="dialog"><h2 id="dT"></h2><p id="dP"></p><input id="dI" type="text" maxlength="60" autocomplete="off" aria-label="Name"><div class="dbtn"><button value="ok" id="dOk">OK</button><button value="">Abbrechen</button></div></form></dialog>
-<dialog id="mn"><form method="dialog"><h2 id="mT"></h2><button value="kopie">Kopie erstellen</button><button value="loeschen" class="gef">Löschen</button><button value="">Abbrechen</button></form></dialog>
+<dialog id="mn"><form method="dialog"><h2 id="mT"></h2><button value="kopie">Kopie erstellen</button><button value="original" id="mR">Auf Original zurücksetzen</button><button value="loeschen" class="gef">Löschen</button><button value="">Abbrechen</button></form></dialog>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <input type="file" id="kFile" accept="image/*" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -251,10 +282,12 @@ dialog input[hidden]{display:none}
 (function(){
 'use strict';
 // <rechnen>
-const HEFE_REF=0.25,HEFE_REF_H=46;
-function hefeAuto(stunden,art){const f=HEFE_REF*HEFE_REF_H/Math.max(stunden,1);return art==='trocken'?f/3:f}
+// Faustregel: 0,25 % bei 46 h Kühlschrank + 3 h Raum; 1 h Raum wirkt wie 8 h Kühlschrank; höchstens 2 %
+const HEFE_REF=0.25,HEFE_REF_H=46,RAUM_REF=3,RAUM_F=8,HEFE_MAX=2;
+function hefeAuto(kuehlH,raumH,art){const h=kuehlH+RAUM_F*(raumH-RAUM_REF),f=h>0?Math.min(HEFE_MAX,HEFE_REF*HEFE_REF_H/h):HEFE_MAX;return art==='trocken'?f/3:f}
+const raum=r=>r.stock+r.stueck;
 const kuehl=r=>r.stunden+r.biga;
-function rechnen(r){const hp=r.hefeManuell!=null?r.hefeManuell:hefeAuto(kuehl(r),r.hefeart);const gesamt=r.pizzen*r.gewicht;const mehl=gesamt/(1+(r.hydration+r.salz+hp)/100);const wasser=mehl*r.hydration/100,hefe=mehl*hp/100,bigaM=mehl*r.bigaMehl/100;return{hp,gesamt,mehl,wasser,hefe,bigaM,bigaW:bigaM*r.bigaWasser/100,bigaH:hefe*r.bigaHefe/100,salz:mehl*r.salz/100}}
+function rechnen(r){const hp=r.hefeManuell!=null?r.hefeManuell:hefeAuto(kuehl(r),raum(r),r.hefeart);const gesamt=r.pizzen*r.gewicht;const mehl=gesamt/(1+(r.hydration+r.salz+hp)/100);const wasser=mehl*r.hydration/100,hefe=mehl*hp/100,bigaM=mehl*r.bigaMehl/100;return{hp,gesamt,mehl,wasser,hefe,bigaM,bigaW:bigaM*r.bigaWasser/100,bigaH:hefe*r.bigaHefe/100,salz:mehl*r.salz/100}}
 function zeitplan(r,backMs){const h=3600e3;const raus=backMs-r.stueck*h;const formen=raus-r.stunden*h;const kneten=formen-r.stock*h;return{biga:kneten-r.biga*h,kneten,formen,raus,backen:backMs}}
 // </rechnen>
 
@@ -286,14 +319,16 @@ snow:'<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-
 shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
 arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',cook:'<path d="M7 2v7a2 2 0 0 0 4 0V2M9 2v20M17 2c-2.5 1.5-3.5 4.5-3.5 8H17v12"/>',play:'<path d="M6 4l14 8-14 8z"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'};
+P.home='<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>';P.cart='<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>';P.cal='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
 const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
 
-const GRUND={id:'grundrezept',name:'Grundrezept',pizzen:6,gewicht:280,hydration:65,salz:3,biga:0,bigaMehl:100,bigaWasser:47.6,bigaHefe:100,stock:1,stunden:46,stueck:2,hefeart:'frisch',hefeManuell:null,schritte:'',geaendertAm:0};
+const GRUND={id:'grundrezept',name:'Grundrezept',pizzen:6,gewicht:280,hydration:65,salz:3,biga:0,bigaMehl:100,bigaWasser:47.6,bigaHefe:100,stock:1,stunden:46,stueck:2,hefeart:'frisch',hefeManuell:null,geaendertAm:0,schritte:['Hefe im kalten Wasser auflösen.','Mehl in die Schüssel geben, das Hefewasser nach und nach dazugießen und kneten, bis kein trockenes Mehl mehr da ist.','Salz dazugeben und weiterkneten, bis der Teig glatt ist (höchstens 24 °C).','Zu einer Kugel formen und abgedeckt bei Raumtemperatur ruhen lassen (Stockgare).','In Teiglinge teilen, auf Spannung schleifen und mit Abstand in eine Box mit Deckel legen.','In den Kühlschrank stellen (5 °C).','Rechtzeitig herausnehmen und abgedeckt bei Raumtemperatur ruhen lassen (Stückgare). Die Uhrzeiten stehen im Zeitplan.','Ofen vorheizen, Teiglinge ausziehen, belegen und backen.'].join('\n')};
 const BIGA={id:'biga100',name:'Biga 100 %',pizzen:3,gewicht:286,hydration:68,salz:3.2,biga:24,bigaMehl:100,bigaWasser:47.6,bigaHefe:100,stock:0,stunden:20,stueck:6,hefeart:'frisch',hefeManuell:0.25,geaendertAm:0,schritte:['Mehl in einen Behälter mit Deckel geben.','Frischhefe in 70 % des kalten Wassers lösen und über das Mehl verteilen.','Deckel drauf und in alle Richtungen schütteln.','Biga abgedeckt 24 Std. in den Kühlschrank.','Restliches Wasser bereitstellen: einen Schluck in die Rührschüssel, die Biga dazu, noch einen Schluck Wasser darüber.','Kneten und das Salz dazugeben, bis der Teig höchstens 24 °C hat (deshalb immer kaltes Wasser). Kleine Klumpen lösen sich in der Gare.','Teig zu einer Kugel schleifen und 20 Std. in den Kühlschrank.','6 Std. vor dem Backen portionieren, zu Teiglingen schleifen und abgedeckt ruhen lassen.','Pizza ausziehen, belegen und backen.'].join('\n')};
 const BIGA2={id:'biga50',name:'Biga mit Vorteig',pizzen:3,gewicht:281,hydration:65,salz:2.8,biga:14,bigaMehl:50,bigaWasser:44.8,bigaHefe:80,stock:0,stunden:0,stueck:5,hefeart:'frisch',hefeManuell:1,geaendertAm:0,schritte:['Biga: Mehl in eine Schüssel, die Hefe im kalten Wasser lösen, zum Mehl geben und grob verrühren.','Kneten, bis ein fester, trockener Teig entsteht.','In rustikale Stücke zupfen und in einer Dose verschließen.','1 Std. bei Raumtemperatur anspringen lassen, dann über Nacht in den Kühlschrank (12–16 Std.).','Hauptteig: Biga in Würfel schneiden, mit restlichem Mehl und Hefe in die Maschine geben.','Etwa die Hälfte des kalten Wassers dazu und kneten; sobald das Mehl das Wasser gebunden hat, das restliche Wasser und kurz darauf das Salz.','Kneten, bis der Teig geschmeidig ist (höchstens 24 °C).','Teig auf die Arbeitsplatte stürzen, dehnen und falten, zu einer Kugel schleifen und 15 Min. abgedeckt ruhen lassen.','In Teiglinge teilen, auf Spannung schleifen und 5 Std. abgedeckt bei Raumtemperatur ruhen lassen.','Luft in den Rand drücken, ausziehen, belegen und backen.'].join('\n')};
 const BIGA3={id:'bigalorenzo',name:'Biga Lorenzo (Weltmeister)',pizzen:6,gewicht:300,hydration:75,salz:4,biga:24,bigaMehl:100,bigaWasser:45,bigaHefe:91,stock:0,stunden:24,stueck:0,hefeart:'frisch',hefeManuell:1.1,geaendertAm:0,schritte:['Biga: Eiskaltes Wasser in die Schüssel, dann das ganze Mehl (z. B. 800 g Type 00 und 200 g Type 1), zuletzt die Hefe darüberbröseln.','Ca. 5 Minuten kneten, bis sich etwas Gluten gebildet hat und keine Mehlnester mehr da sind.','Kompakt in einen hohen, leicht eingeölten Behälter drücken, Deckel drauf und sofort 24 Std. in den Kühlschrank (3–5 °C).','Hauptteig: Biga in Stücke schneiden, mit dem Rest der Hefe und einem Schluck Wasser in die Maschine geben und bei 30–35 % Leistung starten.','Das Wasser Schluck für Schluck zugeben und die Geschwindigkeit langsam steigern. Bei etwa 30 % zugegebenem Wasser das Salz dazugeben.','Stoppen, sobald der Teig glatt ist und ploppt. Mit leicht feuchten Händen dehnen und falten, dünn mit Olivenöl bestreichen und 5 Min. ruhen lassen.','6 Teiglinge à 300 g abstechen und zweimal schleifen und schließen (1 Min. Pause dazwischen), damit unten alles dicht ist.','Etwa 30 Min. bei Raumtemperatur stehen lassen, dann in der Teigballenbox 24 Std. in den Kühlschrank. Gebacken wird direkt aus dem Kühlschrank.','In reichlich Semola wenden, mit gespreizten Fingern ausziehen, belegen und bei ca. 380 °C backen, zwischendurch einmal drehen.','Video: https://www.youtube.com/watch?v=43tuAuwLZrg (Teichners Pizza Palace, Gast Lorenzo)'].join('\n')};
 const BIGA4={id:'bigacookingitaly',name:'Biga Cooking Italy',pizzen:6,gewicht:288.5,hydration:70,salz:2.5,biga:24,bigaMehl:100,bigaWasser:45,bigaHefe:100,stock:0.5,stunden:48,stueck:0,hefeart:'frisch',hefeManuell:0.6,geaendertAm:0,schritte:['Biga: Die Hefe in das eiskalte Wasser (höchstens 5 °C) geben und mit dem Kochlöffel grob einrühren. Sie muss sich nicht ganz auflösen.','Wasser rundherum über das Mehl gießen, mit dem Kochlöffelstiel einrühren, dann mit den Händen zu Teigfäden zerdrücken. Kein loses Mehl, aber auch kein glatter Teig.','Flach andrücken, Deckel drauf und 24 Std. an einen kalten Ort stellen (Kühlschrank, kalter Keller oder Balkon). Die fertige Biga riecht nach Joghurt.','Hauptteig: Biga in kleine Stücke schneiden und mit einem Schuss vom restlichen eiskalten Wasser in die Knetmaschine geben. Volle 15 Min. kneten, das Wasser nach und nach dazugießen.','Nach etwa 10 Min. die Teigtemperatur messen, kurz darauf den letzten Schluck Wasser und dann das Salz zugeben. In der letzten Minute auf höchster Stufe kneten.','Zwei- bis dreimal schlagen und falten, zu einer Kugel schleifen, dünn mit Öl einreiben und 30 Min. ruhen lassen. Klebt der Teig, etwas Öl an die Hände geben.','Kugeln zu 280–290 g abwiegen und locker schleifen, damit die Luft drin bleibt. Einzeln in Boxen mit Deckel legen.','Sofort für 24–48 Std. in den Kühlschrank (5–6 °C). Nicht draußen lassen, dafür ist zu viel Hefe im Teig.','Kugel vorsichtig in Semola wenden, die Luft von innen in den Rand drücken und den Rand dabei nicht berühren. Umdrehen, wiederholen, überschüssiges Semola abfallen lassen.','Mit Tomatensoße, geriebenem Käse, Basilikum, Fior di Latte und Olivenöl belegen und backen. Im Video: Unold Enzo mit Biscotto-Stein, 500 °C oben und 425 °C unten.','Video: https://www.youtube.com/watch?v=YIlRZhRmSeE (Cooking Italy)'].join('\n')};
 const BIGA5={id:'bigateichner',name:'Biga Teichner',pizzen:6,gewicht:285.7,hydration:68,salz:3,biga:24,bigaMehl:100,bigaWasser:45,bigaHefe:75,stock:0.5,stunden:0,stueck:4,hefeart:'frisch',hefeManuell:0.4,geaendertAm:0,schritte:['Biga: Die Hefe für die Biga in das kalte Wasser bröseln und auflösen.','Mehl in eine verschließbare Schüssel geben, das Hefewasser darübergießen, Deckel drauf und knapp 1 Min. in alle Richtungen schütteln, bis Flocken entstehen.','Rand und Boden auf Mehlnester prüfen. Größere Stücke auseinanderziehen und das trockene Mehl mit der Hand einarbeiten.','Abgedeckt 1 Std. bei Raumtemperatur stehen lassen, dann 16–48 Std. in den Kühlschrank.','Hauptteig: Biga in Würfel schneiden und mit einem Schluck vom restlichen kalten Wasser und dem Rest der Hefe in die Knetmaschine geben. Auf kleinster Stufe (ca. 20 %) starten.','Wasser schluckweise zugeben, sobald der Teig zu trocken wird, sonst bilden sich Klümpchen. Bekommt der Teig Struktur, auf ca. 50 % erhöhen.','Nach ca. 9 Min. das Salz zugeben. Nach 12–16 Min. ist der Teig geschmeidig und die Schüssel sauber. Bei 24 °C Teigtemperatur stoppen.','Mit feuchten Händen einige Male dehnen und falten, zu einer Kugel schleifen und abgedeckt 15 Min. ruhen lassen.','In 6 Stücke zu 280–285 g teilen, dehnen und falten, auf Spannung schleifen und in eine Teigballenbox mit Deckel legen.','4–5 Std. bei Raumtemperatur gehen lassen. Alternativ bis zu 48 Std. in den Kühlschrank, dann lassen sie sich auch kalt verarbeiten.','In reichlich Semola wenden, die Luft mit den Fingerkuppen in den Rand drücken, umdrehen und wiederholen. Über dem Handrücken ausziehen, große Luftblasen aufstechen.','Mit San-Marzano-Tomatensoße, Parmigiano, Basilikum und Fior di Latte belegen. Im Pizzaofen bei 410–430 °C Steintemperatur ca. 90 Sek. backen, dabei drehen.','Video: https://www.youtube.com/watch?v=ZYAQc1zuey4 (Teichners Pizza Palace)'].join('\n')};
+const ORIGINALE=[GRUND,BIGA,BIGA2,BIGA3,BIGA4,BIGA5],original=id=>ORIGINALE.find(x=>x.id===id);
 const SP={pizzen:[1,1,99,0],gewicht:[1,50,600,1],hydration:[1,40,100,1],salz:[0.1,0,6,1],biga:[1,0,72,1],bigaMehl:[5,10,100,0],bigaWasser:[1,30,70,1],bigaHefe:[5,0,100,0],stock:[0.5,0,12,1],stunden:[1,0,120,1],stueck:[0.5,0,12,1]};
 const GS={salz:[0.5,1],bigaMehl:[10,0],bigaWasser:[5,0],bigaHefe:[0.25,2]};
 const GW={salz:e=>rechnen(e).salz,bigaMehl:e=>rechnen(e).bigaM,bigaWasser:e=>rechnen(e).bigaW,bigaHefe:e=>rechnen(e).bigaH};
@@ -309,28 +344,35 @@ function zahl(v,def,min,max){v=Number(v);return isFinite(v)?Math.min(max,Math.ma
 function norm(r){r=r||{};return{id:/^[\w-]{1,40}$/.test(r.id)?r.id:neueId(),name:String(r.name||'Rezept').slice(0,60),pizzen:Math.round(zahl(r.pizzen,6,1,99)),gewicht:zahl(r.gewicht,292,50,600),hydration:zahl(r.hydration,68,40,100),salz:zahl(r.salz,3,0,6),biga:zahl(r.biga,0,0,72),bigaMehl:zahl(r.bigaMehl,100,10,100),bigaWasser:zahl(r.bigaWasser,47.6,30,70),bigaHefe:zahl(r.bigaHefe,100,0,100),stock:zahl(r.stock,0.5,0,12),stunden:zahl(r.stunden,46,0,120),stueck:zahl(r.stueck,1,0,12),hefeart:r.hefeart==='trocken'?'trocken':'frisch',hefeManuell:r.hefeManuell==null?null:zahl(r.hefeManuell,0.25,0,5),schritte:String(r.schritte||'').slice(0,4000),geaendertAm:Number(r.geaendertAm)||0}}
 
 const KEY='glut.v1';
-let S,K,ui={hefeEdit:false,schritteAuf:true,schritteEdit:false,menuId:null,kochId:null,kochKat:null,kform:null,kp:null},letzte='';
+let S,K,E=[],ui={hefeEdit:false,schritteAuf:true,schritteEdit:false,menuId:null,kochId:null,kochKat:null,kform:null,kform0:'',kp:null,kvon:'#kat',evon:'#start',q:'',bf:'',haken:{},wach:false,anp:innerWidth>=900},letzte='';
+const APPV='2.0',UKEY='glut.ui';
+try{Object.assign(ui,JSON.parse(sessionStorage.getItem(UKEY)),{wach:false})}catch(e){}
+const merkeUi=()=>{try{sessionStorage.setItem(UKEY,JSON.stringify(ui))}catch(e){}};
 function laden(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  d=d&&typeof d==='object'?d:{};
  if(!(d.v>=2)&&Array.isArray(d.rezepte)){const i=d.rezepte.findIndex(r=>r&&r.id==='grundrezept'&&!r.geaendertAm);
   if(i>=0){const e=d.entwurf;if(!e||e.id!=='grundrezept'||FELDER.every(k=>e[k]===d.rezepte[i][k]))delete d.entwurf;d.rezepte[i]=GRUND}}
  if(Array.isArray(d.rezepte))[[3,BIGA],[4,BIGA2],[5,BIGA3],[6,BIGA4],[7,BIGA5]].forEach(([v,n])=>{if(!(d.v>=v)&&!d.rezepte.some(r=>r&&r.id===n.id))d.rezepte.push(n)});
- const rez=(Array.isArray(d.rezepte)&&d.rezepte.length?d.rezepte:[GRUND,BIGA,BIGA2,BIGA3,BIGA4,BIGA5]).map(norm);
+ if(!(d.v>=8)&&Array.isArray(d.rezepte))[...d.rezepte,d.entwurf].forEach(r=>{if(r&&r.id==='grundrezept'&&!r.schritte)r.schritte=GRUND.schritte});
+ const rez=(Array.isArray(d.rezepte)&&d.rezepte.length?d.rezepte:ORIGINALE).map(norm);
  const aktiv=rez.some(r=>r.id===d.aktiv)?d.aktiv:rez[0].id;
  const basis=d.entwurf&&d.entwurf.id===aktiv?d.entwurf:rez.find(r=>r.id===aktiv);
- return{v:7,rezepte:rez,aktiv,entwurf:norm(Object.assign({},basis,{id:aktiv,name:rez.find(r=>r.id===aktiv).name})),theme:d.theme==='light'?'light':'dark',backzeit:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.backzeit)?d.backzeit:standardBackzeit()}}
+ return{v:8,rezepte:rez,aktiv,entwurf:norm(Object.assign({},basis,{id:aktiv,name:rez.find(r=>r.id===aktiv).name})),theme:d.theme==='light'?'light':'dark',backzeit:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.backzeit)&&new Date(d.backzeit)>Date.now()-12*3600e3?d.backzeit:standardBackzeit()}}
 function sichern(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Speichern fehlgeschlagen ('+((e&&e.name)||'Fehler')+')')}}
 const aktivRez=()=>S.rezepte.find(r=>r.id===S.aktiv);
-const geaendert=()=>{const a=aktivRez();return !a||FELDER.some(k=>a[k]!==S.entwurf[k])};
+const geaendert=()=>{const a=aktivRez();return !a||FELDER.some(k=>k!=='pizzen'&&a[k]!==S.entwurf[k])};
 
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
-function zeige(d,cb){let f=false;const fm=d.querySelector('form');const ende=v=>{if(f)return;f=true;fm.removeEventListener('submit',sb);d.removeEventListener('close',cl);cb(v)};const sb=e=>ende(e.submitter?e.submitter.value:''),cl=()=>ende(d.returnValue);fm.addEventListener('submit',sb);d.addEventListener('close',cl);d.returnValue='';d.showModal()}
+function zeige(d,cb){let f=false;const fm=d.querySelector('form');const ende=v=>{if(f)return;f=true;fm.removeEventListener('submit',sb);d.removeEventListener('close',cl);cb(v)};const sb=e=>ende(e.submitter?e.submitter.value:''),cl=()=>{if(!d.open)ende(d.returnValue)};fm.addEventListener('submit',sb);d.addEventListener('close',cl);d.returnValue='';d.showModal()}
 function fragen(t,p,o){o=o||{};return new Promise(res=>{const d=$('#dlg'),i=$('#dI');$('#dT').textContent=t;$('#dP').textContent=p||'';i.hidden=o.eingabe===undefined;i.value=o.eingabe||'';$('#dOk').textContent=o.ok||'OK';zeige(d,v=>res(v==='ok'?(o.eingabe===undefined?true:(i.value.trim()||o.eingabe)):null));if(!i.hidden)i.select()})}
 const verwerfenOk=async()=>!geaendert()||fragen('Änderungen verwerfen?','Die Änderungen an „'+S.entwurf.name+'“ sind nicht gespeichert.',{ok:'Verwerfen'});
 
-const kopf=()=>'<header class="top"><div class="logo">'+ic('flame')+'<span>GLUT</span></div><span style="display:flex;gap:8px">'+(['kochen','fitness','grillen'].includes(ansicht())?'<a class="icbtn" href="#start" aria-label="Zur Startseite">'+ic('slice')+'</a>':'')+'<button class="icbtn" data-act="theme" aria-label="'+(S.theme==='dark'?'Zum hellen Design wechseln':'Zum dunklen Design wechseln')+'">'+ic(S.theme==='dark'?'moon':'sun')+'</button></span></header>';
+const kopf=()=>{const v=ansicht(),off=E.filter(x=>!x.ok).length;return '<header class="top"><div class="logo">'+ic('flame')+'<span>GLUT</span></div><span style="display:flex;gap:8px">'+(['kochen','fitness','grillen'].includes(v)?'<a class="icbtn" href="#start" aria-label="Zur Startseite">'+ic('home')+'</a>':'')
+ +'<a class="icbtn" href="#einkauf" aria-label="Einkaufsliste, '+off+' offen">'+ic('cart')+(off?'<i class="zahl">'+off+'</i>':'')+'</a>'
+ +(v==='start'?'<a class="icbtn" href="#sicherung" aria-label="Sicherung und Version">'+ic('shield')+'</a>':'')
+ +'<button class="icbtn" data-act="theme" aria-label="'+(S.theme==='dark'?'Zum hellen Design wechseln':'Zum dunklen Design wechseln')+'">'+ic(S.theme==='dark'?'moon':'sun')+'</button></span></header>'};
 const meta=r=>nfm(0).format(r.pizzen)+' Pizzen · '+nfm(1).format(r.gewicht)+' g';
-const hydr=r=>'<span class="pill">'+nfm(1).format(r.hydration)+' % Hydration</span>';
+const artPill=r=>'<span class="pill">'+(r.biga>0?'Biga (Vorteig)':'Direkter Teig')+'</span>';
 
 function vStart(){
  return kopf()+'<h1 class="hl">Teig, Glut &amp; <em>Genuss</em></h1>'
@@ -339,11 +381,11 @@ function vStart(){
  +'<a class="kat on" href="#fitness" style="--bild:url(img/fitness.jpg)"><span class="tag" aria-hidden="true">'+ic('arrow')+'</span><b>Fitness</b><small>Protein, Meal Prep, leichte Rezepte</small></a>'}
 
 function step(f,label,sub,unit){
- return '<div class="row"><div class="lab"><b>'+label+'</b><small>'+sub+'</small></div><div class="stp"><button class="rb" data-act="step" data-f="'+f+'" data-d="-1" aria-label="'+label+' verringern">'+ic('minus')+'</button><label class="val"><input inputmode="decimal" data-f="'+f+'" value="'+anz(f)+'" aria-label="'+label+'"><small>'+unit+'</small></label><button class="rb p" data-act="step" data-f="'+f+'" data-d="1" aria-label="'+label+' erhöhen">'+ic('plus')+'</button></div></div>'}
+ return '<div class="row"><b class="lab">'+label+'</b><small class="sub">'+sub+'</small><div class="stp"><button class="rb" data-act="step" data-f="'+f+'" data-d="-1" aria-label="'+label+' verringern">'+ic('minus')+'</button><label class="val"><input inputmode="decimal" data-f="'+f+'" value="'+anz(f)+'" aria-label="'+label+'"><small>'+unit+'</small></label><button class="rb p" data-act="step" data-f="'+f+'" data-d="1" aria-label="'+label+' erhöhen">'+ic('plus')+'</button></div></div>'}
 function hefeHtml(){const e=S.entwurf,r=rechnen(e);
  return ui.hefeEdit
  ?'<div class="hefe"><div><b>Hefe in Gramm</b><small>Enter zum Übernehmen</small></div><input id="hefeIn" inputmode="decimal" value="'+nfm(2).format(r.hefe)+'" aria-label="Hefe in Gramm"></div>'
- :'<div class="hefe"><div><b>'+(e.hefeManuell!=null?'Hefe (manuell)':'Berechnete Hefe')+'<span>'+nff(2).format(r.hefe)+' g · '+nff(2).format(r.hp)+' %</span></b><small>'+(e.hefeManuell!=null?'<button class="link" data-act="hefeAuto">Zurück auf automatisch</button>':'automatisch aus der Gare-Zeit berechnet')+'</small></div><button class="icbtn s" data-act="hefeEdit" aria-label="Hefe-Prozent manuell ändern">'+ic('pencil')+'</button></div>';
+ :'<div class="hefe"><div><b>'+(e.hefeManuell!=null?'Hefe (manuell)':'Berechnete Hefe')+'<span>'+nff(2).format(r.hefe)+' g · '+nff(2).format(r.hp)+' %</span></b><small>'+(e.hefeManuell!=null?'<button class="link" data-act="hefeAuto">Zurück auf automatisch</button>':(kuehl(e)===0&&raum(e)<4?'Sehr kurze Gare: mehr Zeit gibt besseren Teig':'automatisch aus Kühlschrank- und Raumzeit berechnet'))+'</small></div><button class="icbtn s" data-act="hefeEdit" aria-label="Hefe-Prozent manuell ändern">'+ic('pencil')+'</button></div>';
  }
 function zutHtml(){const e=S.entwurf,r=rechnen(e),art=e.hefeart==='trocken'?'Trockenhefe':'Frischhefe';
  const teil=(b,a,c,d)=>b>0?' · '+nfm(d).format(a)+' g in die Biga'+(c>0.005?', '+nfm(d).format(c)+' g beim Kneten':''):'';
@@ -352,47 +394,63 @@ function zutHtml(){const e=S.entwurf,r=rechnen(e),art=e.hefeart==='trocken'?'Tro
  +z('mehl','Mehl <small>(Pizzamehl Type 00)</small>','Basis (100 %)'+teil(e.biga,r.bigaM,r.mehl-r.bigaM,0),r.mehl,0)
  +z('wasser','Wasser <small>(kalt)</small>','Hydration '+nfm(1).format(e.hydration)+' %'+teil(e.biga,r.bigaW,r.wasser-r.bigaW,0),r.wasser,0)
  +z('salz','Salz <small>(Meersalz)</small>',nfm(1).format(e.salz)+' %',r.salz,1)
- +z('hefe',art,nff(2).format(r.hp)+' % · '+nfm(1).format(kuehl(e))+' h bei 5 °C'+teil(e.biga,r.bigaH,r.hefe-r.bigaH,2),r.hefe,r.hefe<1?2:1)}
+ +z('hefe',art,nff(2).format(r.hp)+' % · '+nfm(1).format(kuehl(e))+' h kalt + '+nfm(1).format(raum(e))+' h Raum'+teil(e.biga,r.bigaH,r.hefe-r.bigaH,2),r.hefe,r.hefe<1?2:1)}
 function schritteHtml(){const e=S.entwurf,zl=e.schritte.split('\n').map(s=>s.trim()).filter(Boolean);
  return '<button class="acc" data-act="schritteAuf" aria-expanded="'+ui.schritteAuf+'">'+ic('list')+'Zubereitungsschritte<span class="cnt">'+zl.length+(zl.length===1?' Schritt':' Schritte')+'</span>'+ic('chev')+'</button>'
  +(ui.schritteAuf?(ui.schritteEdit
   ?'<textarea id="schrIn" aria-label="Zubereitungsschritte, ein Schritt pro Zeile" placeholder="Ein Schritt pro Zeile">'+esc(e.schritte)+'</textarea><button class="btn2" data-act="schritteEdit">Fertig</button>'
   :(zl.length?'<ol class="schr">'+zl.map(s=>'<li><span>'+esc(s).replace(/https:\/\/(?:www\.youtube\.com|youtu\.be)\/\S+/g,'<a class="link" href="$&" target="_blank" rel="noopener noreferrer">auf YouTube ansehen</a>')+'</span></li>').join('')+'</ol>':'<p class="schr-leer">Noch keine Schritte eingetragen.</p>')+'<button class="btn2" data-act="schritteEdit">Bearbeiten</button>'):'')}
+const zusatz={wasser:()=>nfm(0).format(rechnen(S.entwurf).wasser)+' g',salz:()=>nfm(1).format(S.entwurf.salz)+' %',teig:()=>nfm(1).format(S.entwurf.hydration)+' % Hydration · '+nfm(1).format(kuehl(S.entwurf))+' h Kühlschrank'};
+const zs=k=>'<i data-w="'+k+'">'+zusatz[k]()+'</i>';
 function vRechner(){const e=S.entwurf;
  return '<header class="top rtop"><a class="icbtn" href="#start" aria-label="Zurück zur Startseite">'+ic('back')+'</a><h1>Pizza-Rechner</h1><button class="icbtn" data-act="speichern" aria-label="Rezept speichern">'+ic('mark')+'<i class="dot" id="dirty"'+(geaendert()?'':' hidden')+'></i></button></header>'
- +'<div class="recbar"><label class="recsel"><small>Aktives Rezept</small><select id="recSel">'+S.rezepte.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===S.aktiv?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></label><button class="btn3" data-act="kopie">'+ic('copy')+'Kopie erstellen</button></div>'
- +'<section class="card"><h2>Teig-Parameter</h2>'
- +step('pizzen','Pizzen','Anzahl Teiglinge','')+step('gewicht','Gewicht je Teigling','pro Kugel','Gramm')+step('hydration','Hydration','Wasser auf Mehl','Prozent')+step('salz','Salz','für den ganzen Teig','Gramm')+step('biga','Biga','im Kühlschrank vor dem Kneten, 0 = ohne','Stunden')+'<div id="bigabox"'+(e.biga>0?'':' hidden')+'>'+step('bigaMehl','Mehl in der Biga','vom Gesamtmehl','Gramm')+step('bigaWasser','Wasser in der Biga','kaltes Wasser','Gramm')+step('bigaHefe','Hefe in der Biga','Teil der Gesamthefe','Gramm')+'</div>'+step('stock','Stockgare','vor dem Formen','Stunden')+step('stunden','Gare im Kühlschrank','bei 5 °C','Stunden')+step('stueck','Stückgare','nach dem Kühlschrank','Stunden')
+ +'<div class="recbar"><label class="recsel"><small>Aktives Rezept</small><select id="recSel">'+S.rezepte.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===S.aktiv?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select>'+ic('chev')+'</label><button class="btn3" data-act="kopie">'+ic('copy')+'Kopie</button></div>'
+ +'<div class="duo"><div><section class="card"><h2>Wie viel Teig?</h2>'
+ +step('pizzen','Pizzen','Anzahl der Teiglinge','')+step('gewicht','Gewicht je Teigling','250 g dünn, 280 g normal, 300 g dicker Rand','Gramm')+'</section>'
+ +'<section class="card" id="zut">'+zutHtml()+'</section></div>'
+ +'<div><details class="card" id="anp"'+(ui.anp?' open':'')+'><summary><span><b>Teig anpassen</b><small>'+zs('teig')+'</small></span>'+ic('chev')+'</summary>'
+ +step('hydration','Hydration','Wasser im Verhältnis zum Mehl, hier '+zs('wasser')+'. Mehr = luftiger, aber klebriger','Prozent')+step('salz','Salz','für den ganzen Teig, entspricht '+zs('salz')+' vom Mehl','Gramm')
+ +step('biga','Biga','Fester Vorteig aus Mehl, Wasser und Hefe. Zeit im Kühlschrank vor dem Kneten, 0 = ohne','Stunden')+'<div id="bigabox"'+(e.biga>0?'':' hidden')+'>'+step('bigaMehl','Mehl in der Biga','vom Gesamtmehl','Gramm')+step('bigaWasser','Wasser in der Biga','kaltes Wasser','Gramm')+step('bigaHefe','Hefe in der Biga','Teil der Gesamthefe','Gramm')+'</div>'
+ +step('stock','Stockgare','Der ganze Teig ruht nach dem Kneten bei Raumtemperatur','Stunden')+step('stunden','Gare im Kühlschrank','Der Teig reift langsam bei 5 °C','Stunden')+step('stueck','Stückgare','Die Teiglinge ruhen vor dem Backen bei Raumtemperatur','Stunden')
  +'<div class="seg" role="radiogroup" aria-label="Hefeart"><button role="radio" data-act="art" data-v="frisch" class="'+(e.hefeart==='frisch'?'on':'')+'" aria-checked="'+(e.hefeart==='frisch')+'">Frischhefe</button><button role="radio" data-act="art" data-v="trocken" class="'+(e.hefeart==='trocken'?'on':'')+'" aria-checked="'+(e.hefeart==='trocken')+'">Trockenhefe</button></div>'
- +'<div id="hefebox">'+hefeHtml()+'</div></section>'
- +'<section class="card" id="zut">'+zutHtml()+'</section>'
+ +'<div id="hefebox">'+hefeHtml()+'</div></details>'
  +'<section class="card" id="schr">'+schritteHtml()+'</section>'
- +'<a class="btn" href="#zeitplan">'+ic('clock')+'Zeitplan erstellen</a><button class="btn2" data-act="speichern">'+ic('mark')+'Rezept speichern</button>'}
+ +'<a class="btn" href="#zeitplan">'+ic('clock')+'Zeitplan ansehen</a><button class="btn2" data-act="teigEinkauf">'+ic('cart')+'Auf die Einkaufsliste</button><button class="btn2" data-act="speichern">'+ic('mark')+'Rezept speichern</button><button class="btn2 gef" id="verw" data-act="verwerfen"'+(geaendert()?'':' hidden')+'>'+ic('refresh')+'Änderungen verwerfen</button></div></div>'}
 function patchRechner(){const e=S.entwurf;document.querySelectorAll('#app input[data-f]').forEach(i=>{if(document.activeElement!==i)i.value=anz(i.dataset.f)});
- $('#bigabox').hidden=!(e.biga>0);$('#hefebox').innerHTML=hefeHtml();$('#zut').innerHTML=zutHtml();document.querySelectorAll('[data-act=art]').forEach(b=>{const on=b.dataset.v===e.hefeart;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});dirtyDot()}
-function dirtyDot(){const d=$('#dirty');if(d)d.hidden=!geaendert()}
+ document.querySelectorAll('[data-w]').forEach(i=>i.textContent=zusatz[i.dataset.w]());$('#bigabox').hidden=!(e.biga>0);$('#hefebox').innerHTML=hefeHtml();$('#zut').innerHTML=zutHtml();document.querySelectorAll('[data-act=art]').forEach(b=>{const on=b.dataset.v===e.hefeart;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});dirtyDot()}
+function dirtyDot(){const g=geaendert();['#dirty','#verw'].forEach(x=>{const d=$(x);if(d)d.hidden=!g})}
 
 function vRezepte(){const n=S.rezepte.length;
- return kopf()+'<div class="titel"><div><h1>Rezepte</h1><small>'+n+(n===1?' Teigführung':' Teigführungen')+' gesichert</small></div><button class="fab" data-act="neu" aria-label="Neues Rezept">'+ic('plus')+'</button></div>'
- +S.rezepte.map(r=>'<article class="rez"><button class="main" data-act="oeffne" data-id="'+esc(r.id)+'"><img src="img/pizza.jpg" alt=""><span>'+hydr(r)+'<b>'+esc(r.name)+'</b><small>'+meta(r)+' · '+nfm(1).format(kuehl(r))+' h Kühlschrank</small></span></button><button class="icbtn s" data-act="menue" data-id="'+esc(r.id)+'" aria-label="Aktionen für '+esc(r.name)+'">'+ic('more')+'</button></article>').join('')
- +'<section class="card sich"><h2>'+ic('shield')+' Sicherung</h2><p>Deine Rezepte liegen nur auf diesem iPhone.</p><button data-act="export">'+ic('up')+'Sicherung exportieren</button><button data-act="import">'+ic('down')+'Sicherung einlesen</button></section>'}
+ return kopf()+'<div class="titel"><div><h1>Rezepte</h1><small>'+n+(n===1?' Teigführung':' Teigführungen')+'</small></div><button class="fab" data-act="neu" aria-label="Neues Rezept">'+ic('plus')+'</button></div>'
+ +'<div class="liste">'+S.rezepte.map(r=>'<article class="rez"><button class="main" data-act="oeffne" data-id="'+esc(r.id)+'"><span class="hk"><b>'+nfm(1).format(r.hydration)+' %</b><small>Hydration</small></span><span>'+artPill(r)+'<b>'+esc(r.name)+'</b><small>'+meta(r)+' · '+nfm(1).format(kuehl(r))+' h Kühlschrank</small></span></button><button class="icbtn s" data-act="menue" data-id="'+esc(r.id)+'" aria-label="Aktionen für '+esc(r.name)+'">'+ic('more')+'</button></article>').join('')+'</div>'}
+function vSicherung(){return '<header class="top rtop"><a class="icbtn" href="#start" aria-label="Zurück zur Startseite">'+ic('back')+'</a><h1>Sicherung</h1><span></span></header>'
+ +'<section class="card sich"><p>Alle Rezepte (Pizza, Kochen, Fitness, Grillen) liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung.</p><button data-act="export">'+ic('up')+'Sicherung exportieren</button><button data-act="import">'+ic('down')+'Sicherung einlesen</button></section>'
+ +'<p class="lead">GLUT Version '+APPV+'</p>'}
 
-function tlHtml(){const e=S.entwurf,bm=new Date(S.backzeit).getTime();if(!isFinite(bm))return '';const z=zeitplan(e,bm),r=rechnen(e);
- const t=(ms,cls,tit,txt)=>{const d=new Date(ms);return '<li class="st '+cls+'"><div class="t">'+WT[d.getDay()]+' · '+p2(d.getHours())+':'+p2(d.getMinutes())+'<small>'+p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.</small></div><div class="l"></div><div class="c"><b>'+tit+'</b><small>'+esc(txt)+'</small></div></li>'};
- const stockTxt=e.stock>0?', danach '+nfm(1).format(e.stock)+' Std. Stockgare bei Raumtemperatur':'',ko=' Kneten, bis der Teig höchstens 24 °C hat (kaltes Wasser)';
- return (e.biga>0?t(z.biga,'','Biga ansetzen',nfm(0).format(r.bigaM)+' g Mehl, '+nfm(0).format(r.bigaW)+' g kaltes Wasser, '+nfm(2).format(r.bigaH)+' g Hefe verrühren, '+nfm(1).format(e.biga)+' Std. im Kühlschrank'):'')
- +t(z.kneten,'','Teig kneten',(e.biga>0?'Biga'+(r.mehl-r.bigaM>0.5?', '+nfm(0).format(r.mehl-r.bigaM)+' g Mehl':'')+', '+nfm(0).format(r.wasser-r.bigaW)+' g Wasser'+(r.hefe-r.bigaH>0.005?', '+nfm(2).format(r.hefe-r.bigaH)+' g Hefe':'')+' und Salz.':'Zutaten laut Rezept.')+ko+(e.biga>0&&e.stunden>0?'; zu einer Kugel schleifen':'')+stockTxt)
- +(e.biga>0?'':t(z.formen,'','Teiglinge formen',e.pizzen+' Teiglinge à '+nfm(1).format(e.gewicht)+' g, abdecken und in den Kühlschrank (5 °C)'))
- +(e.stunden>0?'<li class="kb"><span>'+ic('snow')+nfm(1).format(e.stunden)+' Std. im Kühlschrank</span></li>':'')
- +t(z.raus,'',e.stunden>0?'Aus dem Kühlschrank':'Teig teilen',(e.biga>0?'Teig in '+e.pizzen+' Teiglinge à '+nfm(1).format(e.gewicht)+' g teilen und abdecken, ':'')+nfm(1).format(e.stueck)+' Std. Stückgare bei Raumtemperatur')
- +t(z.backen,'end','Pizza backen','Ofen vorheizen, Teiglinge ausziehen und backen')
- +((e.biga>0?z.biga:z.kneten)<Date.now()?'<li class="warn" style="margin-top:6px">Der Start wäre schon vorbei. Wähle eine spätere Backzeit.</li>':'')}
+function planPunkte(e,bm){const z=zeitplan(e,bm),r=rechnen(e),g=(n,x)=>nfm(n).format(x),std=x=>g(1,x)+' Std.',kalt=e.stunden>0,vorher=e.biga<=0||e.stueck===0;
+ const teilen=e.pizzen+' Teiglinge à '+g(1,e.gewicht)+' g formen und abdecken',l=[];
+ if(e.biga>0)l.push({ms:z.biga,tit:'Biga ansetzen',txt:g(0,r.bigaM)+' g Mehl, '+g(0,r.bigaW)+' g kaltes Wasser und '+g(2,r.bigaH)+' g Hefe verrühren, '+std(e.biga)+' in den Kühlschrank'});
+ l.push({ms:z.kneten,tit:'Teig kneten',txt:(e.biga>0?'Biga'+(r.mehl-r.bigaM>0.5?', '+g(0,r.mehl-r.bigaM)+' g Mehl':'')+', '+g(0,r.wasser-r.bigaW)+' g Wasser'+(r.hefe-r.bigaH>0.005?', '+g(2,r.hefe-r.bigaH)+' g Hefe':''):g(0,r.mehl)+' g Mehl, '+g(0,r.wasser)+' g Wasser, '+g(2,r.hefe)+' g Hefe')+' und '+g(1,r.salz)+' g Salz kneten, bis der Teig höchstens 24 °C hat (kaltes Wasser)'+(e.stock>0?', danach '+std(e.stock)+' Stockgare bei Raumtemperatur':'')});
+ if(kalt)l.push({ms:z.formen,kalt:true,tit:vorher?'Teiglinge formen':'Kaltstellen',txt:(vorher?teilen:'Teig zu einer Kugel schleifen')+', '+std(e.stunden)+' in den Kühlschrank (5 °C)'});
+ if(!kalt||e.stueck>0)l.push({ms:z.raus,tit:kalt?'Aus dem Kühlschrank':'Teig teilen',txt:[kalt&&vorher?'':teilen,e.stueck>0?std(e.stueck)+' Stückgare bei Raumtemperatur':''].filter(Boolean).join(', ')});
+ l.push({ms:bm-3600e3,ofen:true,tit:'Ofen vorheizen',txt:'Backofen: höchste Stufe mit Pizzastein, etwa 1 Std. Pizzaofen: ca. 400 °C, etwa 30 Min.'});
+ l.sort((a,b)=>a.ms-b.ms);
+ l.push({ms:bm,ende:true,tit:'Pizza backen',txt:(kalt&&e.stueck===0?'Teiglinge direkt aus dem Kühlschrank ausziehen':'Teiglinge ausziehen')+', belegen und backen'});
+ return l.reduce((a,p)=>{const v=a[a.length-1];if(v&&v.ms===p.ms)Object.assign(v,p,{tit:v.tit+' & '+p.tit,txt:v.txt+'. '+p.txt,ofen:v.ofen&&p.ofen});else a.push(p);return a},[])}
+const uhr=ms=>{const d=new Date(ms);return WT[d.getDay()]+' · '+p2(d.getHours())+':'+p2(d.getMinutes())};
+function fruehestens(){const bm=new Date(S.backzeit).getTime(),d=new Date(Date.now()+bm-planPunkte(S.entwurf,bm)[0].ms);if(d.getMinutes()||d.getSeconds())d.setHours(d.getHours()+1,0,0,0);return d}
+function tlHtml(){const e=S.entwurf,bm=new Date(S.backzeit).getTime();if(!isFinite(bm))return '';const l=planPunkte(e,bm),nacht=l.filter(p=>!p.ofen&&(h=>h>=23||h<6)(new Date(p.ms).getHours()));
+ return (l[0].ms<Date.now()?'<li class="hinweis wn">'+ic('info')+'<span><b>Das geht sich nicht mehr aus.</b> Der Start wäre schon vorbei.<button class="link" data-act="frueh">Früheste Backzeit nehmen: '+uhr(fruehestens())+'</button></span></li>':'')
+ +(nacht.length?'<li class="hinweis wn">'+ic('moon')+'<span>In der Nacht: '+nacht.map(p=>esc(p.tit)+' ('+uhr(p.ms)+')').join(', ')+'. Verschiebe die Backzeit oder ändere die Gare.</span></li>':'')
+ +l.map(p=>{const d=new Date(p.ms);return '<li class="st'+(p.ende?' end':'')+'"><div class="t">'+uhr(p.ms)+'<small>'+p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.</small></div><div class="l"></div><div class="c"><b>'+esc(p.tit)+'</b><small>'+esc(p.txt)+'</small></div></li>'+(p.kalt?'<li class="kb"><span>'+ic('snow')+nfm(1).format(e.stunden)+' Std. im Kühlschrank</span></li>':'')}).join('')}
+function kalender(){const t=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d+/g,''),x=v=>v.replace(/[\\;,]/g,'\\$&'),bm=new Date(S.backzeit).getTime();
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GLUT//Zeitplan//DE',...planPunkte(S.entwurf,bm).flatMap((p,i)=>['BEGIN:VEVENT','UID:'+p.ms+'-'+i+'-'+S.aktiv+'@glut','DTSTAMP:'+t(Date.now()),'DTSTART:'+t(p.ms),'DTEND:'+t(p.ms+9e5),'SUMMARY:'+x('🍕 '+p.tit),'DESCRIPTION:'+x(S.entwurf.name+': '+p.txt),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(p.tit),'TRIGGER:PT0M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
 function vZeitplan(){const e=S.entwurf;
  return kopf()+'<h1>Zeitplan</h1><p class="lead" style="margin-bottom:16px">Rückwärts von deiner Backzeit</p>'
- +'<section class="card zeit"><label class="zrow"><span class="ico">'+ic('slice')+'</span><span style="flex:1;min-width:0"><small>Rezept</small><select id="zSel">'+S.rezepte.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===S.aktiv?' selected':'')+'>'+esc(r.name)+' · '+nfm(1).format(kuehl(r.id===S.aktiv?e:r))+' h Kühlschrank</option>').join('')+'</select></span></label>'
+ +'<section class="card zeit"><label class="zrow"><span class="ico">'+ic('slice')+'</span><span style="flex:1;min-width:0"><small>Rezept</small><select id="zSel">'+S.rezepte.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===S.aktiv?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></span></label>'
  +'<label class="zrow"><span class="ico">'+ic('clock')+'</span><span style="flex:1;min-width:0"><small>Gebacken wird am</small><input type="datetime-local" id="bz" value="'+esc(S.backzeit)+'"></span></label></section>'
  +'<ul class="tl" id="tl" style="padding:0">'+tlHtml()+'</ul>'
- +'<div class="hinweis">'+ic('info')+'<span>Die Zeiten rechnen sich neu, sobald du Backzeit oder Rezept änderst.</span></div>'}
+ +'<button class="btn" data-act="kalender">'+ic('cal')+'In den Kalender (mit Erinnerung)</button><a class="btn2" href="#rechner">'+ic('slice')+'Teig ändern</a>'}
 
 const BEW={probier:['🔖','Will ich probieren'],gut:['👍','Getestet, gut'],schlecht:['👎','Getestet, nicht gut']};
 const KATS=['Vorspeise','Suppe','Hauptspeise','Beilage','Soßen','Dessert','Brot & Gebäck','Vorspeisen','Suppen','Hauptspeisen','Beilagen','Süßes','Brot'],KKEY='glut.koch.v1',KV=28;
@@ -565,7 +623,7 @@ sn('pizzateigteichner','Pizzateig mit 100 % Biga (Teichner)','Brot & Gebäck',['
 const FKATS=['Vorspeisen','Suppen','Hauptspeisen','Beilagen','Süßes','Brot'],GKATS=['Rind & Schwein','Geflügel','Fisch & Meeresfrüchte','Gemüse & Beilagen','Marinaden & Rubs'],bereichVon=k=>FKATS.includes(k)?'#fitness':GKATS.includes(k)?'#grillen':'#kochen',KATI={Vorspeise:'🥗',Suppe:'🍲',Hauptspeise:'🍽️',Beilage:'🥔','Soßen':'🥫',Dessert:'🍰','Brot & Gebäck':'🥖',Vorspeisen:'🥗',Suppen:'🍲',Hauptspeisen:'💪',Beilagen:'🥔','Süßes':'🍓',Brot:'🍞','Rind & Schwein':'🥩',Geflügel:'🍗','Fisch & Meeresfrüchte':'🐟','Gemüse & Beilagen':'🌽','Marinaden & Rubs':'🧂'};
 const IK=[[/g[äa]ns/i,'🦆'],[/zwiebelkuchen/i,'🧅'],[/suppe/i,'🍲'],[/oktopus|kraken/i,'🐙'],[/vitello|schnitzel|rostbraten|roastbeef|braten|filet|geschnetzel/i,'🥩'],[/hähnchen|spieße/i,'🍗'],[/thunfisch/i,'🐟'],[/pizza/i,'🍕'],[/bolognese/i,'🍝'],[/brot|brötchen|buns|toast/i,'🥖'],[/hörnchen/i,'🥐'],[/kuchen|brownie|torte/i,'🍰'],[/kaiserschmarrn/i,'🥞'],[/grießbrei|pudding/i,'🍮'],[/riegel/i,'🍫'],[/wrap|taco/i,'🌮'],[/frikadell|laberl|taler/i,'🧆'],[/frittata/i,'🍳'],[/knödel/i,'🥟'],[/kartoffel|erdäpfel|pommes/i,'🥔'],[/zucchini|gurke/i,'🥒'],[/kohl|spinat/i,'🥬'],[/mayo|sauce|soße|marinade|dressing|paste|jam/i,'🥫']];
 const ikon=r=>r.icon||(IK.find(([x])=>x.test(r.name))||[])[1]||KATI[r.kat]||'🍴';
-const ZI=[[/(^|[^a-zäöüß])(ei|eier|eigelb|eiklar)([^a-zäöüß]|$)/i,'🥚'],[/milch|rahm|sahne|obers|joghurt|skyr|quark|topfen|hüttenkäse|cottage|frischkäse/i,'🥛'],[/käse|gouda|parmesan|feta|roquefort/i,'🧀'],[/butter|ghee/i,'🧈'],[/öl\b|olivenöl|knoblauchöl/i,'🫒'],[/zwiebel|schalotte|lauch/i,'🧅'],[/knoblauch/i,'🧄'],[/kartoffel|erdäpfel/i,'🥔'],[/tomate|ketchup/i,'🍅'],[/karotte|möhre/i,'🥕'],[/gurke|zucchini/i,'🥒'],[/paprika|chili/i,'🌶️'],[/spinat|kohl|salat|sellerie/i,'🥬'],[/petersilie|schnittlauch|kräuter|basilikum|beifuß|thymian|rosmarin|oregano|estragon|koriander|salbei|lorbeer/i,'🌿'],[/zitron|limette/i,'🍋'],[/orange/i,'🍊'],[/apfel/i,'🍎'],[/beere/i,'🫐'],[/honig/i,'🍯'],[/zucker|ahorn|agave|süße|süßungsmittel|puder/i,'🍬'],[/kakao|schoko/i,'🍫'],[/mehl|grieß|haferflocken|semmelbrösel|panko|paniermehl|speisestärke|mondamin|backpulver|puddingpulver|hefe|germ/i,'🌾'],[/salz|pfeffer|kümmel|muskat|zimt|gewürz|piment|wacholder|curry|pulver/i,'🧂'],[/thunfisch|sardelle|fisch|kraken|oktopus/i,'🐟'],[/schinken|speck|cabanossi|prosciutto|fleisch|schwein|rind|kalb|hähnchen|hack|faschiert|braten|ried|beiried|roastbeef|gans|innereien/i,'🥩'],[/wein|bier|brandy|whisky/i,'🍷'],[/nuss|nüsse|mandel|sesam|chia|leinsamen|kokos/i,'🥜'],[/linsen|bohnen|mais/i,'🫘'],[/brühe|suppe|fond|saft/i,'🍲'],[/wasser/i,'💧'],[/soja|sauce|soße|essig|senf/i,'🥫']];
+const ZI=[[/(^|[^a-zäöüß])(ei|eier|eigelb|eiklar)([^a-zäöüß]|$)/i,'🥚'],[/senf/i,'🌭'],[/(^|[^a-zäöüß])(brot|toast)|brot([^a-zäöüß]|$)|brötchen/i,'🍞'],[/(^|[^p])reis(?!essig|protein|el)/i,'🍚'],[/nudel|spaghetti|penne/i,'🍝'],[/marmelade|konfitüre/i,'🍓'],[/milch|rahm|sahne|obers(?!ch)|joghurt|skyr|quark|topfen|hüttenkäse|cottage|frischkäse/i,'🥛'],[/käse|gouda|parmesan|feta|roquefort/i,'🧀'],[/butter|ghee/i,'🧈'],[/öl\b|olivenöl|knoblauchöl/i,'🫒'],[/zwiebel|schalotte|lauch/i,'🧅'],[/knoblauch/i,'🧄'],[/kartoffel|erdäpfel/i,'🥔'],[/tomate|ketchup/i,'🍅'],[/karotte|möhre/i,'🥕'],[/gurke|zucchini/i,'🥒'],[/paprika|chili/i,'🌶️'],[/spinat|kohl|salat|sellerie/i,'🥬'],[/petersilie|schnittlauch|kräuter|basilikum|beifuß|thymian|rosmarin|oregano|estragon|koriander|salbei|lorbeer/i,'🌿'],[/zitron|limette/i,'🍋'],[/orange/i,'🍊'],[/apfel/i,'🍎'],[/beere/i,'🫐'],[/honig/i,'🍯'],[/zucker|ahorn|agave|süße|süßungsmittel|puder/i,'🍬'],[/kakao|schoko/i,'🍫'],[/mehl|grieß|haferflocken|semmelbrösel|panko|paniermehl|speisestärke|mondamin|backpulver|puddingpulver|hefe|germ/i,'🌾'],[/salz|pfeffer|kümmel|muskat|zimt|gewürz|piment|wacholder|curry|pulver/i,'🧂'],[/thunfisch|sardelle|fisch|kraken|oktopus/i,'🐟'],[/schinken|speck|cabanossi|prosciutto|fleisch|schwein|rind|kalb|hähnchen|hack|faschiert|braten|ried|beiried|roastbeef|gans|innereien/i,'🥩'],[/wein|bier|brandy|whisky/i,'🍷'],[/nuss|nüsse|mandel|sesam|chia|leinsamen|kokos/i,'🥜'],[/linsen|bohnen|mais/i,'🫘'],[/brühe|suppe|fond|saft/i,'🍲'],[/wasser/i,'💧'],[/soja|sauce|soße|essig/i,'🥫']];
 const zik=n=>(ZI.find(([x])=>x.test(n))||[])[1]||'🥄';
 const ZM=/^((?:ca\.\s*)?[\d½¼¾⅓⅔⅛][\d½¼¾⅓⅔⅛.,\/–-]*(?:\s*(?:kg|ml|dag|Tassen|Tasse|Packung|Päckchen|Pkg\.|Scoops?|Prisen?|Zweige?|Scheiben?|Stangen?|Stück|Dose|Becher|Bund|Handvoll|Blatt|Block|Liter|EL|TL|g|l)(?=\s))?)\s+(.+)$/i;
 const NW={pizzateigteichner:[6,580,20,118,2],pizzateigcookingitaly:[6,590,21,118,3],brokkolicheddarsuppe:[4,390,48,12,17],pinkpasta:[3,750,28,83,35],huettenkaesecalzone:[2,449,53,7,23],wolkenbrot:[8,60,5,1,4],dunklebratensosse:[6,105,2,9,4],huettenkaesebrownie:[9,117,12,6,5],lachswellington:[4,1050,64,49,66],pastagenovese:[4,870,63,98,24],rinderrouladen:[8,390,41,9,18],hackhuettenkaesepfanne:[3,282,38,7.1,11],fetakroketten:[16,81,5.7,7.1,3.3],kaiserschmarrn:[2,610,21,65,27],bohnenmayo:[20,35,2,3,1],chimichurri:[12,270,1,3,29],kaiserschmarrnprotein:[1,440,41,40,12],bountyriegel:[10,85,2,4,7],buenocheesecake:[1,410,46,40,5],gans:[8,850,45,12,70],mayo:[10,36,2,0,3],chia:[2,255,17,17,11],taler:[2,330,21,40,8],cottage:[2,335,44,7,13],brownie:[4,130,12,10,4],pkuchen:[2,300,38,27,4],bbq:[10,75,0,19,0],biersauce:[10,100,0,18,3],bigmac:[8,175,1,2,19],braunesauce:[4,100,1,8,6],chilisauce:[10,87,1,3,6],honigsenf:[60,155,0,4,15],knoblauchpaste:[120,12,0,1,1],marinadehaehnchen:[4,140,1,5,10],marinadeerdaepfel:[4,175,0,3,18],rotwein:[4,75,1,5,3],steakmarinade:[8,130,1,2,12],a1steaksauce:[8,55,0,13,0],tzatziki:[4,180,8,7,12],octopus:[4,280,34,2,13],honigfilet:[6,275,38,12,8],geschnetzeltes:[4,405,48,8,20],carbonara:[2,595,32,35,35],kokosspiesse:[3,265,39,7,8],linsenlaberl:[4,355,18,45,11],linsenwrap:[5,110,7,18,1],linsenbolognese:[4,305,14,44,8],roastbeefmarcher:[4,680,56,56,22],roastbeefgrill:[4,435,64,2,18],rosenkohl:[4,730,41,12,54],rinderbraten:[4,360,49,10,15],zwiebelrostbraten:[4,620,48,21,40],schuettelpizza:[2,510,34,49,18],frittaten:[4,280,7,16,19],cremespinat:[4,160,7,5,10],kohl:[6,125,5,7,8],huettenkaesetaler:[2,435,27,28,22],zucchinipommes:[2,140,9,12,6],thunfischgurke:[2,360,27,9,24],proteinriegel:[8,225,10,15,13],griessbrei:[1,470,55,49,6],dinkelbrot:[12,150,6,30,1],briochebuns:[8,325,9,47,10],proteinbroetchen:[5,172,15,8,8],pizzateig:[4,550,13,94,10],skyrkuchen:[8,97,10,7,3],chiatoast:[2,180,14,3,10],quarkbroetchen:[10,120,8,17,2],kidneyfrikadellen:[3,210,10,33,2],schinkenhoernchen:[6,280,28,37,5],kaiserschmarrnprotein:[1,320,28,36,6],eiweissgriessbrei:[1,380,33,48,4],kaesetaco:[1,175,17,8,7],zwiebelkuchenprotein:[2,345,37,14,15],kuerbisfrittata:[6,295,20,25,11],blumenkohlsuppe:[2,300,20,8,20],blumenkohlauflauf:[4,245,20,4,16],fruehlingsrollen:[12,73,5.8,9,1.3],skyrschmarrn:[1,435,32,49,11],proteinbagels:[4,225,13,29,6],huettenkaesebrot:[16,185,9,20,6.5],germknoedel:[1,392,48.3,30.3,5.8],lemoncheesecake:[1,665,64.1,86.1,7.9],kaesekuchenquark:[8,90,9,8,1.5],griesspudding:[4,300,25,42,3],hkpizzaboden:[1,320,38,6,14],rindertatar:[1,210,25,5,10],veganebratensauce:[6,60,1.5,7,2.5],pilzpastasauce:[4,520,42,4,36],bohnenfrikadellen:[9,85,3.7,12,1.6],kaesewrap:[1,345,37,7,20],spinatlasagne:[4,242,27,4,12],thunfischsandwich:[2,210,30,10,6],harzerchips:[1,465,65,12,20],linsenbrot:[10,140,10,24,1],chiaproteinbrot:[8,190,13,26,3],skyrdinkelbrot:[10,148,9,26,1],weissebohnenbrot:[10,120,8,11,5],yuzucheesecake:[1,665,64.1,86.1,7.9],mangoquarkpudding:[1,450,34,60,6],schokomousse:[1,270,38,9,6],pizzateigbiga:[6,570,17,118,2]};
@@ -582,38 +640,45 @@ function ladenK(){let d=null;try{d=JSON.parse(localStorage.getItem(KKEY))}catch(
  const rez=l.map(normK);return{v:KV,rezepte:rez,kats:katsAus(Array.isArray(d.kats)?d.kats.filter(k=>k!=='Snack'):d.kats,rez),links:(Array.isArray(d.links)?d.links:[]).filter(x=>x&&FORM.e[x.k]&&code(x.u)&&!rez.some(r=>code(r.video)===code(x.u))).map(x=>({k:x.k,u:String(x.u).slice(0,500)}))}}
 function sichernK(){try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Kleineres Bild oder Rezepte löschen')}}
 const alleKats=()=>[...KATS,...GKATS,...K.kats];
-const katOpts=()=>[['Kochen','#kochen'],['Fitness','#fitness'],['Grillen','#grillen']].map(([n,z])=>'<optgroup label="'+n+'">'+alleKats().filter(k=>bereichVon(k)===z).map(k=>'<option'+(k===ui.kform.kat?' selected':'')+'>'+esc(k)+'</option>').join('')+'</optgroup>').join('')+'<option value="">+ Neue Kategorie …</option>';
+const katOpts=()=>[['Kochen','#kochen'],['Fitness','#fitness'],['Grillen','#grillen']].map(([n,z])=>'<optgroup label="'+n+'">'+alleKats().filter(k=>bereichVon(k)===z).map(k=>'<option value="'+esc(k)+'"'+(k===ui.kform.kat?' selected':'')+'>'+n+': '+esc(k)+'</option>').join('')+'</optgroup>').join('')+'<option value="">+ Neue Kategorie …</option>';
 const prevHtml=()=>ui.kform.bild?'<img src="'+esc(ui.kform.bild)+'" alt="Vorschau">':'<i class="ph">'+ic('cook')+'</i>';
 function verkleinern(file){return new Promise((ok,nein)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};im.onerror=()=>{URL.revokeObjectURL(u);nein()};im.src=u})}
 
-function vBereich(b){const l=b==='fitness'?FKATS:b==='grillen'?GKATS:alleKats().filter(k=>bereichVon(k)==='#kochen'),n=K.rezepte.filter(r=>l.includes(r.kat)).length;
+const bereichKats=b=>b==='fitness'?FKATS:b==='grillen'?GKATS:alleKats().filter(k=>bereichVon(k)==='#kochen');
+function vBereich(b){const l=bereichKats(b),n=K.rezepte.filter(r=>l.includes(r.kat)).length;
  return kopf()+'<div class="titel"><div><h1>'+({fitness:'Fitness',grillen:'Grillen',kochen:'Kochen'}[b])+'</h1><small>'+n+(n===1?' Rezept':' Rezepte')+'</small></div><button class="fab" data-act="kNeu" aria-label="Neues Rezept">'+ic('plus')+'</button></div>'
- +'<div class="kgrid">'+l.map(k=>{const c=K.rezepte.filter(r=>r.kat===k).length;return '<button class="kc'+(c?'':' leer')+'" data-act="kKat" data-k="'+esc(k)+'"><span class="ke" aria-hidden="true">'+(KATI[k]||'🍴')+'</span><b>'+esc(k)+'</b><small>'+c+(c===1?' Rezept':' Rezepte')+'</small></button>'}).join('')+'</div>'}
+ +'<input id="such" type="search" autocomplete="off" placeholder="Alle Rezepte: Name oder Zutat" aria-label="Alle Rezepte durchsuchen" value="'+esc(ui.q)+'"><div class="chips" role="group" aria-label="Nach Bewertung filtern">'+Object.entries(BEW).map(([k,[e,t]])=>'<button data-act="filter" data-b="'+k+'" aria-pressed="'+(ui.bf===k)+'">'+e+' '+({probier:'Probieren',gut:'Gut',schlecht:'Nicht gut'}[k])+'</button>').join('')+'</div><div id="erg">'+ergHtml(b)+'</div>'}
+function treffer(){const w=ui.q.toLowerCase().split(/\s+/).filter(Boolean),n=r=>w.every(x=>r.name.toLowerCase().includes(x));return K.rezepte.filter(r=>(!ui.bf||r.bew===ui.bf)&&w.every(x=>(r.name+' '+r.kat+' '+r.zutaten).toLowerCase().includes(x))).sort((a,b)=>n(b)-n(a)||a.name.localeCompare(b.name,'de'))}
+function ergHtml(b){if(ui.q.trim()||ui.bf){const t=treffer();return '<p class="treffer" role="status">'+t.length+' Treffer in Kochen, Fitness und Grillen</p>'+(t.length?'<div class="liste">'+t.map(r=>zeile(r,true)).join('')+'</div>':'<p class="schr-leer">'+(ui.bf&&!ui.q.trim()?'Noch kein Rezept so bewertet. Öffne ein Rezept und tippe auf eine Bewertung.':'Nichts gefunden.')+'</p>')}
+ const l=bereichKats(b);return '<div class="kgrid">'+l.map(k=>{const c=K.rezepte.filter(r=>r.kat===k).length;return '<button class="kc'+(c?'':' leer')+'" data-act="kKat" data-k="'+esc(k)+'"><span class="ke" aria-hidden="true">'+(KATI[k]||'🍴')+'</span><b>'+esc(k)+'</b><small>'+c+(c===1?' Rezept':' Rezepte')+'</small></button>'}).join('')+'</div>'}
 const vKochen=()=>vBereich('kochen'),vFitness=()=>vBereich('fitness'),vGrillen=()=>vBereich('grillen');
 const zutatenAnz=r=>r.zutaten.split('\n').filter(x=>x.trim()&&!x.trim().endsWith(':')).length;
 const thumb=r=>'<span class="ke" aria-hidden="true">'+(r.bild?'<img src="'+esc(r.bild)+'" alt="">':ikon(r))+'</span>';
+const zeile=(r,mitKat)=>'<button class="rc" data-act="kOeffne" data-id="'+esc(r.id)+'">'+thumb(r)+'<span class="rt"><b>'+esc(r.name)+'</b><small>'+(r.kcal?'🔥 '+nfm(0).format(r.kcal)+' kcal'+(r.portionen>1?' pro Portion':'')+' · ':'')+zutatenAnz(r)+' Zutaten'+(mitKat?'<br>'+esc({'#kochen':'Kochen','#fitness':'Fitness','#grillen':'Grillen'}[bereichVon(r.kat)]+' · '+r.kat):'')+'</small></span>'+(r.bew?'<span class="bw" role="img" aria-label="'+BEW[r.bew][1]+'">'+BEW[r.bew][0]+'</span>':'')+(r.video?'<i aria-label="mit Video">'+ic('play')+'</i>':'')+ic('chev')+'</button>';
 function vKat(){const k=ui.kochKat;if(k==null)return vKochen();const l=K.rezepte.filter(r=>r.kat===k).sort((x,y)=>x.name.localeCompare(y.name,'de')),zur=bereichVon(k);
  return '<header class="top rtop"><a class="icbtn" href="'+zur+'" aria-label="Zurück zu den Kategorien">'+ic('back')+'</a><h1>'+esc(k)+'</h1><button class="icbtn" data-act="kNeu" aria-label="Neues Rezept in '+esc(k)+'">'+ic('plus')+'</button></header>'
- +(FORM.e[k]?'<button class="kzl lnk" data-act="kLink" data-k="'+esc(k)+'"><b>＋ Link einfügen</b></button>'+K.links.filter(x=>x.k===k).map(x=>'<div class="kzl wart"><b>'+esc(code(x.u))+'</b><small>wartet auf Import</small><button data-act="kLinkWeg" data-u="'+esc(x.u)+'" aria-label="Link entfernen">✕</button></div>').join(''):'')
- +(l.length?l.map(r=>'<button class="rc" data-act="kOeffne" data-id="'+esc(r.id)+'">'+thumb(r)+'<span class="rt"><b>'+esc(r.name)+'</b><small>'+(r.kcal?'🔥 '+nfm(0).format(r.kcal)+' kcal'+(r.portionen>1?' pro Portion':'')+' · ':'')+zutatenAnz(r)+' Zutaten</small></span>'+(r.bew?'<span class="bw" role="img" aria-label="'+BEW[r.bew][1]+'">'+BEW[r.bew][0]+'</span>':'')+(r.video?'<i aria-label="mit Video">'+ic('play')+'</i>':'')+ic('chev')+'</button>').join(''):'<p class="schr-leer">Noch keine Rezepte in dieser Kategorie.</p>')}
+ +(FORM.e[k]?'<button class="kzl lnk" data-act="kLink" data-k="'+esc(k)+'"><b>＋ Instagram-Link vormerken<small>Das Rezept kommt mit dem nächsten Import</small></b></button>'+K.links.filter(x=>x.k===k).map(x=>'<div class="kzl wart"><b>'+esc(code(x.u))+'</b><small>wartet auf Import</small><button data-act="kLinkWeg" data-u="'+esc(x.u)+'" aria-label="Link entfernen">✕</button></div>').join(''):'')
+ +(l.length?'<div class="liste">'+l.map(r=>zeile(r)).join('')+'</div>':'<p class="schr-leer">Noch keine Rezepte in dieser Kategorie.</p>')}
 const bewHtml=r=>'<div class="bew" role="group" aria-label="Meine Bewertung">'+Object.entries(BEW).map(([k,[e,t]])=>'<button data-act="kBew" data-b="'+k+'" aria-pressed="'+(r.bew===k)+'"><span aria-hidden="true">'+e+'</span>'+t+'</button>').join('')+'</div>';
-const nwHtml=r=>{if(!r.kcal)return '';const g=n=>nfm(0).format(n);
+const nwHtml=(r,pk)=>{if(!r.kcal)return '';const g=n=>nfm(0).format(n);
  return '<section class="nw" aria-label="Nährwerte pro Portion"><div class="nk"><b>'+g(r.kcal)+'</b><small>kcal / Portion</small></div><div><b>'+g(r.e)+' g</b><small>Eiweiß</small></div><div><b>'+g(r.k)+' g</b><small>Kohlenh.</small></div><div><b>'+g(r.f)+' g</b><small>Fett</small></div></section>'
- +'<p class="nwh">'+(r.portionen?r.portionen+(r.portionen===1?' Portion':' Portionen')+', gesamt ca. '+g(r.kcal*r.portionen)+' kcal · ':'')+'grobe Schätzung aus den Zutaten mit Mengenangabe</p>'};
+ +'<p class="nwh">'+(pk?pk+(pk===1?' Portion':' Portionen')+', gesamt ca. '+g(r.kcal*pk)+' kcal · ':'')+'grobe Schätzung aus den Zutaten mit Mengenangabe</p>'};
 const ZB={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
-const skal=(a,f)=>f===1?a:a.replace(/(\d+(?:,\d+)?)?([½¼¾⅓⅔⅛])?/g,(t,n,b)=>t?nfm(2).format(((n?parse(n):0)+(b?ZB[b]:0))*f):t);
+const bruch=x=>{const q=Math.round(x*4)/4,g=Math.floor(q);return x>=10?String(Math.round(x)):q===0?nfm(2).format(x):(g||'')+['','¼','½','¾'][(q-g)*4]};
+const skal=(a,f)=>{if(f===1)return a;const z=/[\d\s](kg|liter|l)$/i.test(a)?x=>nfm(2).format(x):/(dag|ml|g)$/i.test(a)?x=>nfm(x<10?1:0).format(x):bruch;
+ return a.replace(/\b([123])\/([234])\b/g,(t,x,y)=>({'1/2':'½','1/4':'¼','3/4':'¾','1/3':'⅓','2/3':'⅔'}[x+'/'+y]||t)).replace(/(\d)\s+(?=[½¼¾⅓⅔⅛])/g,'$1').replace(/(\d+(?:,\d+)?)?([½¼¾⅓⅔⅛])?/g,(t,n,b)=>t?z(((n?parse(n):0)+(b?ZB[b]:0))*f):t)};
 const zutatHtml=f=>x=>{if(x.endsWith(':'))return f!==1&&/^(Für|Ergibt)/.test(x)?'':'<li class="kh">'+esc(x.slice(0,-1))+'</li>';const m=x.match(ZM),n=m?m[2]:x,i=n.search(/,|\(/),h=i>0?n.slice(0,i).trim():n,u=i>0?n.slice(i).replace(/^[,(]\s*/,'').replace(/\)$/,''):'';
  return '<li class="zi"><span class="ke" aria-hidden="true">'+zik(n)+'</span><span class="zn">'+esc(h)+(u?'<small>'+esc(u)+'</small>':'')+'</span><b class="zm">'+(m?esc(skal(m[1],f)):'')+'</b></li>'};
-function textHtml(t){const l=t.split('\n').map(x=>x.trim()).filter(Boolean),st=l.filter(x=>/^\d+\.\s/.test(x)),no=l.filter(x=>!/^\d+\.\s/.test(x));
- return (st.length?'<ol class="schr">'+st.map(x=>'<li>'+esc(x.replace(/^\d+\.\s*/,''))+'</li>').join('')+'</ol>':'')+no.map(x=>'<p class="'+(st.length?'hinweis':'kbs')+'">'+esc(x)+'</p>').join('')||'<p class="schr-leer">Noch keine Beschreibung.</p>'}
+function textHtml(t,h){const l=t.split('\n').map(x=>x.trim()).filter(Boolean),st=l.filter(x=>/^\d+\.\s/.test(x)),no=l.filter(x=>!/^\d+\.\s/.test(x));
+ return (st.length?'<ol class="schr">'+st.map((x,i)=>'<li><label><span>'+esc(x.replace(/^\d+\.\s*/,''))+'</span><input type="checkbox" data-h="'+i+'"'+(h.includes(i)?' checked':'')+' aria-label="Schritt '+(i+1)+' erledigt"></label></li>').join('')+'</ol>':'')+no.map(x=>'<p class="'+(st.length?'hinweis':'kbs')+'">'+esc(x)+'</p>').join('')||'<p class="schr-leer">Noch keine Beschreibung.</p>'}
 function vKoch(){const r=K.rezepte.find(x=>x.id===ui.kochId);if(!r)return vKochen();const zl=r.zutaten.split('\n').map(x=>x.trim()).filter(Boolean),pk=ui.kp||r.portionen,fk=r.portionen?pk/r.portionen:1;
- return '<header class="top rtop"><a class="icbtn" href="#kat" aria-label="Zurück zur Kategorie">'+ic('back')+'</a><h1>'+esc(r.kat)+'</h1><button class="icbtn" data-act="kEdit" aria-label="Rezept bearbeiten">'+ic('pencil')+'</button></header>'
+ return '<header class="top rtop"><a class="icbtn" href="'+esc(ui.kvon)+'" aria-label="Zurück">'+ic('back')+'</a><h1>'+esc(r.kat)+'</h1><button class="icbtn" data-act="kEdit" aria-label="Rezept bearbeiten">'+ic('pencil')+'</button></header><div class="duo"><div>'
  +(r.bild?'<div class="hero"><img src="'+esc(r.bild)+'" alt=""></div>':'<div class="hero em" aria-hidden="true">'+ikon(r)+'</div>')
  +'<div class="ktz"><h1 class="kt">'+esc(r.name)+'</h1>'+(r.video?'<a class="icbtn vid" href="'+esc(r.video)+'" target="_blank" rel="noopener noreferrer" aria-label="Video ansehen">'+ic('play')+'</a>':'')+'</div>'
- +bewHtml(r)+nwHtml(r)
- +'<section class="card"><h2>Zutaten<small>'+zl.filter(x=>!x.endsWith(':')).length+' Positionen</small></h2>'+(r.portionen&&r.portionen<=24?'<div class="pst"><span>Portionen</span><span class="stp"><button class="rb" data-act="kpm" data-d="-1" aria-label="Eine Portion weniger">'+ic('minus')+'</button><b>'+pk+'</b><button class="rb p" data-act="kpm" data-d="1" aria-label="Eine Portion mehr">'+ic('plus')+'</button></span></div>':'')+(zl.length?'<ul class="zl">'+zl.map(zutatHtml(fk)).join('')+'</ul>':'<p class="schr-leer">Keine Zutaten eingetragen.</p>')+'</section>'
- +'<section class="card"><h2>Zubereitung</h2>'+textHtml(r.text)+'</section>'
- +'<button class="btn2 gef" data-act="kDel">'+ic('trash')+'Rezept löschen</button>'}
+ +bewHtml(r)+nwHtml(r,pk)
+ +'<section class="card"><h2>Zutaten<small>'+zl.filter(x=>!x.endsWith(':')).length+' Positionen</small></h2>'+(r.portionen&&r.portionen<=24?'<div class="pst"><span>Portionen</span><span class="stp"><button class="rb" data-act="kpm" data-d="-1" aria-label="Eine Portion weniger">'+ic('minus')+'</button><b>'+pk+'</b><button class="rb p" data-act="kpm" data-d="1" aria-label="Eine Portion mehr">'+ic('plus')+'</button></span></div>':'')+(zl.length?'<ul class="zl">'+zl.map(zutatHtml(fk)).join('')+'</ul>':'<p class="schr-leer">Keine Zutaten eingetragen.</p>')+(zl.length?'<button class="btn2" data-act="kEinkauf">'+ic('cart')+'Auf die Einkaufsliste</button>':'')+'</section></div>'
+ +'<div><section class="card"><h2>Zubereitung</h2><button class="btn2 wach" data-act="kWach" aria-pressed="'+ui.wach+'">'+ic('sun')+'<span>'+wachText()+'</span></button>'+textHtml(r.text,ui.haken[r.id]||[])+'</section>'
+ +'<button class="btn2 gef" data-act="kDel">'+ic('trash')+'Rezept löschen</button></div></div>'}
 function vKForm(){const f=ui.kform;if(!f)return vKochen();
  return '<header class="top rtop"><a class="icbtn" href="'+f.zurueck+'" aria-label="Abbrechen">'+ic('back')+'</a><h1>'+(f.id?'Rezept bearbeiten':'Neues Rezept')+'</h1><span></span></header>'
  +'<section class="card"><label class="fld"><span>Titel</span><input id="kN" maxlength="80" autocomplete="off" value="'+esc(f.name)+'"></label>'
@@ -621,18 +686,42 @@ function vKForm(){const f=ui.kform;if(!f)return vKochen();
  +'<div class="fld"><span>Bild</span><div class="hero kl" id="kPrev">'+prevHtml()+'</div><div class="bb"><button type="button" data-act="kBild">Foto wählen</button><button type="button" data-act="kBildWeg">Entfernen</button></div></div>'
  +'<label class="fld"><span>Zutaten (eine pro Zeile)</span><textarea id="kZ" rows="8" placeholder="130 g Thunfisch">'+esc(f.zutaten)+'</textarea></label>'
  +'<label class="fld"><span>Beschreibung</span><textarea id="kT" rows="10" placeholder="Schritte oder Notizen">'+esc(f.text)+'</textarea></label>'
- +'<div class="nwf"><label class="fld"><span>Port.</span><input id="kP" inputmode="decimal" value="'+(f.portionen||'')+'"></label><label class="fld"><span>kcal</span><input id="kC" inputmode="decimal" value="'+(f.kcal||'')+'"></label><label class="fld"><span>Eiw. g</span><input id="kE" inputmode="decimal" value="'+(f.e||'')+'"></label><label class="fld"><span>KH g</span><input id="kK" inputmode="decimal" value="'+(f.k||'')+'"></label><label class="fld"><span>Fett g</span><input id="kF" inputmode="decimal" value="'+(f.f||'')+'"></label></div>'
+ +'<p class="nwh">Portionen und Nährwerte pro Portion (optional)</p><div class="nwf"><label class="fld"><span>Port.</span><input id="kP" inputmode="decimal" value="'+esc(f.portionen||'')+'"></label><label class="fld"><span>kcal</span><input id="kC" inputmode="decimal" value="'+esc(f.kcal||'')+'"></label><label class="fld"><span>Eiw. g</span><input id="kE" inputmode="decimal" value="'+esc(f.e||'')+'"></label><label class="fld"><span>KH g</span><input id="kK" inputmode="decimal" value="'+esc(f.k||'')+'"></label><label class="fld"><span>Fett g</span><input id="kF" inputmode="decimal" value="'+esc(f.f||'')+'"></label></div>'
  +'<label class="fld"><span>Video-Link (optional)</span><input id="kV" type="url" inputmode="url" autocomplete="off" placeholder="https://" value="'+esc(f.video)+'"></label></section>'
  +'<button class="btn" data-act="kSave">'+ic('mark')+'Rezept speichern</button>'}
 
-const ROUTEN={start:vStart,rechner:vRechner,rezepte:vRezepte,zeitplan:vZeitplan,kochen:vKochen,fitness:vFitness,grillen:vGrillen,kat:vKat,koch:vKoch,kform:vKForm};
-const NAV=[['start','slice','Start'],['rezepte','book','Rezepte'],['zeitplan','clock','Zeitplan']];
+const EKEY='glut.einkauf.v1';
+const sichernE=()=>{try{localStorage.setItem(EKEY,JSON.stringify(E))}catch(e){toast('Speichern fehlgeschlagen')}};
+function aufListe(von,zeilen){E=E.filter(x=>x.von!==von).concat(zeilen.map(t=>({t,von,ok:false})));sichernE();toast(zeilen.length+' Zutaten auf der Einkaufsliste')}
+function vEinkauf(){const von=[...new Set(E.map(x=>x.von))];
+ return '<header class="top rtop"><a class="icbtn" href="'+esc(ui.evon)+'" aria-label="Zurück">'+ic('back')+'</a><h1>Einkaufsliste</h1><span></span></header>'
+ +'<form id="eForm"><input id="eNeu" maxlength="80" autocomplete="off" placeholder="Etwas hinzufügen" aria-label="Etwas hinzufügen"><button class="icbtn" aria-label="Hinzufügen">'+ic('plus')+'</button></form>'
+ +(E.length?von.map(v=>'<section class="card"><h2>'+esc(v)+'</h2>'+E.map((x,i)=>x.von===v?'<label class="ek"><input type="checkbox" data-e="'+i+'"'+(x.ok?' checked':'')+'><span>'+esc(x.t)+'</span></label>':'').join('')+'</section>').join('')
+ +'<button class="btn2" data-act="eWeg">'+ic('mark')+'Abgehakte entfernen</button><button class="btn2 gef" data-act="eLeer">'+ic('trash')+'Liste leeren</button>'
+ :'<p class="schr-leer">Die Liste ist leer. Öffne ein Rezept und tippe auf „Auf die Einkaufsliste“.</p>')}
+let sperre=null;const wachText=()=>ui.wach?'Display bleibt an':'Kochmodus: Display anlassen';
+async function wach(an){if(sperre){sperre.release().catch(()=>{});sperre=null}ui.wach=false;if(an)try{sperre=await navigator.wakeLock.request('screen');ui.wach=true}catch(e){toast('Das Gerät erlaubt das hier nicht')}
+ const b=$('[data-act=kWach]');if(b){b.setAttribute('aria-pressed',ui.wach);b.querySelector('span').textContent=wachText()}}
+
+const ROUTEN={sicherung:vSicherung,einkauf:vEinkauf,start:vStart,rechner:vRechner,rezepte:vRezepte,zeitplan:vZeitplan,kochen:vKochen,fitness:vFitness,grillen:vGrillen,kat:vKat,koch:vKoch,kform:vKForm};
+const NAV=[['start','home','Start'],['rechner','slice','Rechner'],['rezepte','book','Rezepte'],['zeitplan','clock','Zeitplan']];
 const ansicht=()=>{const h=location.hash.slice(1);return ROUTEN[h]?h:'start'};
 function render(){const v=ansicht();document.documentElement.dataset.theme=S.theme;
  document.querySelector('meta[name=theme-color]').content=S.theme==='dark'?'#151210':'#FAF5EE';
  $('#app').innerHTML=ROUTEN[v]();
  $('nav.tabs').innerHTML=(['rechner','rezepte','zeitplan'].includes(v)?NAV:[]).map(n=>'<a href="#'+n[0]+'"'+(n[0]===v?' aria-current="page"':'')+'>'+ic(n[1])+n[2]+'</a>').join('');
- if(v!==letzte){window.scrollTo(0,0);letzte=v}}
+ if(v!=='koch'&&ui.wach)wach(false);
+ const s=ort();if(s!==letzterOrt){window.scrollTo(0,(ZURUECK[v]||[]).includes(letzte)?pos[s]||0:0);letzte=v;letzterOrt=s}}
+const ZURUECK={kat:['koch','kform'],kochen:['kat','koch','kform'],fitness:['kat','koch','kform'],grillen:['kat','koch','kform'],rezepte:['rechner']};
+const ort=()=>ansicht()==='kat'?'kat:'+ui.kochKat:ansicht();
+let letzterOrt='';const pos={};
+const formGeaendert=()=>ui.kform&&JSON.stringify(ui.kform)!==ui.kform0;
+async function navigiert(){const v=ansicht(),ziel=location.hash;
+ if(letzte==='kform'&&v!=='kform'&&formGeaendert()){history.replaceState(null,'','#kform');if($('#dlg').open||!await fragen('Eingaben verwerfen?','Das Rezept ist noch nicht gespeichert.',{ok:'Verwerfen'}))return;ui.kform=null;location.hash=ziel;return}
+ if(letzte==='kform'&&v!=='kform')ui.kform=null;
+ if(v==='einkauf'&&letzte!=='einkauf')ui.evon='#'+letzte;
+ if(v==='start')ui.q=ui.bf='';
+ pos[letzterOrt]=scrollY;render()}
 
 async function wechsle(id){if(id===S.aktiv)return true;if(!await verwerfenOk())return false;const r=S.rezepte.find(x=>x.id===id);if(!r)return false;S.aktiv=id;S.entwurf=norm(r);ui.hefeEdit=false;ui.schritteEdit=false;sichern();return true}
 function kopieVon(basis,name){const r=norm(Object.assign({},basis,{id:neueId(),name,geaendertAm:Date.now()}));S.rezepte.push(r);S.aktiv=r.id;S.entwurf=norm(r);sichern();return r}
@@ -648,38 +737,49 @@ const AKT={
  hefeAuto(){S.entwurf.hefeManuell=null;sichern();patchRechner()},
  schritteAuf(){ui.schritteAuf=!ui.schritteAuf;$('#schr').innerHTML=schritteHtml()},
  schritteEdit(){ui.schritteEdit=!ui.schritteEdit;$('#schr').innerHTML=schritteHtml();const t=$('#schrIn');if(t)t.focus()},
- speichern(){const a=aktivRez();FELDER.forEach(k=>a[k]=S.entwurf[k]);a.geaendertAm=Date.now();sichern();dirtyDot();toast('Rezept gespeichert')},
+ async speichern(){const a=aktivRez();if(original(a.id)&&geaendert()&&!await fragen('Original überschreiben?','„'+a.name+'“ ist ein mitgeliefertes Rezept. Mit „Kopie“ bleibt es erhalten. Über ⋮ in der Rezeptliste kannst du es später zurücksetzen.',{ok:'Überschreiben'}))return;FELDER.forEach(k=>a[k]=S.entwurf[k]);a.geaendertAm=Date.now();sichern();dirtyDot();toast('Rezept gespeichert')},
+ verwerfen(){S.entwurf=Object.assign(norm(aktivRez()),{pizzen:S.entwurf.pizzen});sichern();render();toast('Änderungen verworfen')},
+ teigEinkauf(){const e=S.entwurf,r=rechnen(e);aufListe(e.name+' ('+e.pizzen+' Pizzen)',[nfm(0).format(r.mehl)+' g Pizzamehl Type 00',nfm(1).format(r.salz)+' g Salz',nfm(2).format(r.hefe)+' g '+(e.hefeart==='trocken'?'Trockenhefe':'Frischhefe')])},
+ frueh(){S.backzeit=lokalDT(fruehestens());sichern();render()},
+ kalender(){teilen(new File([kalender()],'pizza-zeitplan.ics',{type:'text/calendar'}),'Pizza-Zeitplan')},
+ filter(b){ui.bf=ui.bf===b.dataset.b?'':b.dataset.b;render()},
+ kWach(){wach(!ui.wach)},
+ kEinkauf(){const r=K.rezepte.find(x=>x.id===ui.kochId),f=r.portionen?(ui.kp||r.portionen)/r.portionen:1;aufListe(r.name,r.zutaten.split('\n').map(x=>x.trim()).filter(x=>x&&!x.endsWith(':')).map(x=>{const m=x.match(ZM);return m?skal(m[1],f)+' '+m[2]:x}))},
+ eWeg(){E=E.filter(x=>!x.ok);sichernE();render()},
+ async eLeer(){if(!await fragen('Liste leeren?','Alle Einträge werden entfernt.',{ok:'Leeren'}))return;E=[];sichernE();render()},
  async kopie(){const n=await fragen('Kopie erstellen','Name für die Kopie von „'+S.entwurf.name+'“',{eingabe:S.entwurf.name+' Kopie',ok:'Erstellen'});if(n===null)return;kopieVon(S.entwurf,n);render();toast('Kopie erstellt')},
  async neu(){const n=await fragen('Neues Rezept','Startet mit den Werten des Grundrezepts.',{eingabe:'Neues Rezept',ok:'Erstellen'});if(n===null)return;if(!await verwerfenOk())return;kopieVon(GRUND,n);location.hash='#rechner'},
  async oeffne(b){if(await wechsle(b.dataset.id))location.hash='#rechner'},
- menue(b){const r=S.rezepte.find(x=>x.id===b.dataset.id);if(!r)return;ui.menuId=r.id;$('#mT').textContent=r.name;zeige($('#mn'),menuAktion)},
+ menue(b){const r=S.rezepte.find(x=>x.id===b.dataset.id);if(!r)return;$('#mR').hidden=!original(r.id);ui.menuId=r.id;$('#mT').textContent=r.name;zeige($('#mn'),menuAktion)},
  export(){exportieren()},
  import(){$('#imp').click()},
  kKat(b){ui.kochKat=b.dataset.k;location.hash='#kat'},
- kNeu(){const h=location.hash,k=h==='#kat'&&ui.kochKat!=null;ui.kform={id:null,name:'',kat:k?ui.kochKat:h==='#fitness'?'Hauptspeisen':h==='#grillen'?GKATS[0]:'Hauptspeise',bild:'',video:'',zutaten:'',text:'',zurueck:k?'#kat':h==='#fitness'||h==='#grillen'?h:'#kochen'};location.hash='#kform'},
+ kNeu(){const h=location.hash,k=h==='#kat'&&ui.kochKat!=null;ui.kform={id:null,name:'',kat:k?ui.kochKat:h==='#fitness'?'Hauptspeisen':h==='#grillen'?GKATS[0]:'Hauptspeise',bild:'',video:'',zutaten:'',text:'',zurueck:k?'#kat':h==='#fitness'||h==='#grillen'?h:'#kochen'};ui.kform0=JSON.stringify(ui.kform);location.hash='#kform'},
  kpm(b){const r=K.rezepte.find(x=>x.id===ui.kochId);ui.kp=Math.max(1,Math.min(99,(ui.kp||r.portionen)+Number(b.dataset.d)));render()},
- kOeffne(b){const r=K.rezepte.find(x=>x.id===b.dataset.id);ui.kochId=b.dataset.id;ui.kp=null;ui.kochKat=r?r.kat:null;location.hash='#koch'},
- kEdit(){const r=K.rezepte.find(x=>x.id===ui.kochId);if(r){ui.kform=Object.assign({},r,{zurueck:'#koch'});location.hash='#kform'}},
- async kLink(b){const k=b.dataset.k,n=await fragen('Link einfügen','Instagram-Link für „'+k+'“',{eingabe:'',ok:'Senden'});if(n===null)return;const u=n.trim(),c=code(u);
+ kOeffne(b){const r=K.rezepte.find(x=>x.id===b.dataset.id);ui.kochId=b.dataset.id;ui.kp=null;ui.kvon=location.hash;ui.kochKat=r?r.kat:null;location.hash='#koch'},
+ kEdit(){const r=K.rezepte.find(x=>x.id===ui.kochId);if(r){ui.kform=Object.assign({},r,{zurueck:'#koch'});ui.kform0=JSON.stringify(ui.kform);location.hash='#kform'}},
+ async kLink(b){const k=b.dataset.k,n=await fragen('Link vormerken','Instagram-Link für „'+k+'“. Das Rezept erscheint nach dem nächsten Import.',{eingabe:'',ok:'Senden'});if(n===null)return;const u=n.trim(),c=code(u);
   if(!c)return toast('Das ist kein Instagram-Link');if(K.rezepte.some(r=>code(r.video)===c))return toast('Dieses Rezept ist schon da');if(K.links.some(x=>code(x.u)===c))return toast('Link ist schon eingetragen');
   try{await fetch(FORM.url,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM.e[k]]:u})})}catch(e){return toast('Senden fehlgeschlagen – Internet? Bitte nochmal')}
-  K.links.push({k,u:u.slice(0,500)});sichernK();render();toast('Link gesendet')},
+  K.links.push({k,u:u.slice(0,500)});sichernK();render();toast('Link vorgemerkt')},
  kLinkWeg(b){K.links=K.links.filter(x=>x.u!==b.dataset.u);sichernK();render();toast('Link entfernt')},
  kBew(b){const r=K.rezepte.find(x=>x.id===ui.kochId);r.bew=r.bew===b.dataset.b?'':b.dataset.b;sichernK();render()},
  kBild(){$('#kFile').click()},
  kBildWeg(){ui.kform.bild='';$('#kPrev').innerHTML=prevHtml()},
  kSave(){const f=ui.kform,n=$('#kN').value.trim(),v=$('#kV').value.trim();if(!n)return toast('Titel fehlt');if(v&&!/^https?:\/\/\S+$/i.test(v))return toast('Video-Link muss mit https:// beginnen');
   const r=normK({id:f.id,name:n,kat:f.kat,bild:f.bild,video:v,zutaten:$('#kZ').value,text:$('#kT').value,portionen:parse($('#kP').value),kcal:parse($('#kC').value),e:parse($('#kE').value),k:parse($('#kK').value),f:parse($('#kF').value),icon:f.icon,bew:f.bew,geaendertAm:Date.now()});
-  K.rezepte=f.id?K.rezepte.map(x=>x.id===r.id?r:x):[...K.rezepte,r];sichernK();ui.kochId=r.id;ui.kochKat=r.kat;ui.kform=null;location.hash='#koch';toast('Rezept gespeichert')},
+  K.rezepte=f.id?K.rezepte.map(x=>x.id===r.id?r:x):[...K.rezepte,r];sichernK();ui.kochId=r.id;ui.kochKat=r.kat;ui.kform=null;if(!f.id)ui.kvon='#kat';location.hash='#koch';toast('Rezept gespeichert')},
  async kDel(){const r=K.rezepte.find(x=>x.id===ui.kochId);if(!r||!await fragen('Rezept löschen?','„'+r.name+'“ wird endgültig gelöscht.',{ok:'Löschen'}))return;K.rezepte=K.rezepte.filter(x=>x.id!==r.id);sichernK();ui.kochId=null;location.hash=K.rezepte.some(x=>x.kat===r.kat)?'#kat':bereichVon(r.kat);toast('Rezept gelöscht')}
 };
 async function menuAktion(a){const r=S.rezepte.find(x=>x.id===ui.menuId);if(!r||!a)return;
  if(a==='kopie'){const n=await fragen('Kopie erstellen','Name für die Kopie von „'+r.name+'“',{eingabe:r.name+' Kopie',ok:'Erstellen'});if(n===null)return;if(!await verwerfenOk())return;kopieVon(r,n);render();toast('Kopie erstellt')}
+ if(a==='original'){if(!await fragen('Zurücksetzen?','„'+r.name+'“ bekommt wieder die mitgelieferten Werte.',{ok:'Zurücksetzen'}))return;const o=norm(original(r.id));S.rezepte=S.rezepte.map(x=>x.id===r.id?o:x);if(S.aktiv===r.id)S.entwurf=norm(o);sichern();render();toast('Original wiederhergestellt')}
  if(a==='loeschen'){if(!await fragen('Rezept löschen?','„'+r.name+'“ wird endgültig gelöscht.',{ok:'Löschen'}))return;S.rezepte=S.rezepte.filter(x=>x.id!==r.id);if(!S.rezepte.length)S.rezepte=[norm(GRUND)];if(S.aktiv===r.id){S.aktiv=S.rezepte[0].id;S.entwurf=norm(S.rezepte[0])}sichern();render();toast('Rezept gelöscht')}}
 
-async function exportieren(){const d={app:'glut',version:2,exportiert:new Date().toISOString(),aktiv:S.aktiv,rezepte:S.rezepte,koch:K.rezepte,kats:K.kats};const name='glut-sicherung-'+lokalDT(new Date()).slice(0,10)+'.json';const f=new File([JSON.stringify(d,null,1)],name,{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'GLUT Sicherung'});return}catch(e){if(e.name==='AbortError')return}}
- const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function exportieren(){const d={app:'glut',version:2,exportiert:new Date().toISOString(),aktiv:S.aktiv,rezepte:S.rezepte,koch:K.rezepte,kats:K.kats};const name='glut-sicherung-'+lokalDT(new Date()).slice(0,10)+'.json';const f=new File([JSON.stringify(d,null,1)],name,{type:'application/json'});teilen(f,'GLUT Sicherung')}
+async function teilen(f,title){
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function einlesen(file){let d;try{d=JSON.parse(await file.text())}catch(e){return toast('Datei nicht lesbar')}
  if(!d||d.app!=='glut'||!Array.isArray(d.rezepte)||!d.rezepte.length)return toast('Das ist keine GLUT-Sicherung');
  const neu=d.rezepte.map(norm),kn=Array.isArray(d.koch)?d.koch.map(normK):null;
@@ -689,10 +789,12 @@ async function einlesen(file){let d;try{d=JSON.parse(await file.text())}catch(e)
  S.rezepte=neu;S.aktiv=neu.some(r=>r.id===d.aktiv)?d.aktiv:neu[0].id;S.entwurf=norm(S.rezepte.find(r=>r.id===S.aktiv));sichern();render();toast(neu.length+(kn?' + '+kn.length:'')+' Rezepte eingelesen')}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&AKT[b.dataset.act])AKT[b.dataset.act](b)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=file]),select'))e.target.blur()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=file]):not(#eNeu),select'))e.target.blur()});
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.matches('input[data-f]')){const f=t.dataset.f,v=parse(t.value);if(isFinite(v)){if(GS[f])setzeG(f,v);else setze(f,klemme(f,v))}t.value=anz(f)}
  else if(t.id==='hefeIn'){const v=parse(t.value);ui.hefeEdit=false;if(isFinite(v)){const e=S.entwurf,g=rechnen(e).gesamt;if(g>v)e.hefeManuell=Math.min(5,Math.max(0,100*v*(1+(e.hydration+e.salz)/100)/(g-v)));sichern()}patchRechner()}
+ else if(t.dataset.h){const h=new Set(ui.haken[ui.kochId]);h[t.checked?'add':'delete'](+t.dataset.h);ui.haken[ui.kochId]=[...h]}
+ else if(t.dataset.e){E[t.dataset.e].ok=t.checked;sichernE()}
  else if(t.id==='schrIn'){S.entwurf.schritte=t.value;sichern();dirtyDot()}
  else if(t.id==='recSel'){if(!await wechsle(t.value))t.value=S.aktiv;else render()}
  else if(t.id==='zSel'){if(!await wechsle(t.value))t.value=S.aktiv;else $('#tl').innerHTML=tlHtml()}
@@ -701,13 +803,20 @@ document.addEventListener('change',async e=>{const t=e.target;
  else if(t.id==='kFile'){const fl=t.files[0];t.value='';if(fl&&ui.kform)try{ui.kform.bild=await verkleinern(fl);$('#kPrev').innerHTML=prevHtml()}catch(x){toast('Bild nicht lesbar')}}
  else if(t.id==='kKat'){if(t.value)ui.kform.kat=t.value;else{const n=await fragen('Neue Kategorie','Name der Kategorie',{eingabe:'',ok:'Hinzufügen'}),k=n?String(n).trim().slice(0,30):'';
   if(k){const ex=alleKats().find(x=>x.toLowerCase()===k.toLowerCase());if(ex)ui.kform.kat=ex;else{K.kats.push(k);sichernK();ui.kform.kat=k}}t.innerHTML=katOpts()}}});
-window.addEventListener('hashchange',render);
+document.addEventListener('input',e=>{const t=e.target,F={kN:'name',kZ:'zutaten',kT:'text',kV:'video',kP:'portionen',kC:'kcal',kE:'e',kK:'k',kF:'f'};
+ if(t.id==='such'){ui.q=t.value;$('#erg').innerHTML=ergHtml(ansicht())}
+ else if(F[t.id]&&ui.kform)ui.kform[F[t.id]]=t.value});
+document.addEventListener('submit',e=>{if(e.target.id!=='eForm')return;e.preventDefault();const t=$('#eNeu').value.trim();if(!t)return;E.push({t,von:'Sonstiges',ok:false});sichernE();render();$('#eNeu').focus()});
+document.addEventListener('toggle',e=>{if(e.target.id==='anp')ui.anp=e.target.open},true);
+window.addEventListener('pagehide',merkeUi);
+window.addEventListener('hashchange',navigiert);history.scrollRestoration='manual';
 
-S=laden();K=ladenK();render();
+S=laden();K=ladenK();try{const e=JSON.parse(localStorage.getItem(EKEY));if(Array.isArray(e))E=e.filter(x=>x&&x.t&&x.von).map(x=>({t:String(x.t),von:String(x.von),ok:!!x.ok}))}catch(e){}
+render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const stand=()=>fetch(location.pathname,{cache:'no-store'}).then(r=>r.text());let stand0;stand().then(t=>stand0=t).catch(()=>{});
-$('#upd').innerHTML=ic('refresh')+'Neue Version – antippen zum Aktualisieren';$('#upd').onclick=()=>location.reload();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stand0)stand().then(t=>{if(t!==stand0)$('#upd').hidden=false}).catch(()=>{})});
+$('#upd').innerHTML=ic('refresh')+'Neue Version verfügbar · Jetzt laden';$('#upd').onclick=()=>location.reload();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)merkeUi();else if(ui.wach)wach(true);if(!document.hidden&&stand0)stand().then(t=>{if(t!==stand0)$('#upd').hidden=false}).catch(()=>{})});
 })();
 </script>
 </body>
